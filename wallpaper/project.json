@@ -1,0 +1,454 @@
+{
+  "contentrating": "Everyone",
+  "description": "Dark manga ink eye with animated, projected Sharingan and Rinnegan designs.",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "eyemode": {
+        "index": 0,
+        "order": 100,
+        "text": "01 · Eye form",
+        "type": "combo",
+        "value": "10",
+        "options": [
+          {
+            "label": "Sharingan · One tomoe",
+            "value": "1"
+          },
+          {
+            "label": "Sharingan · Two tomoe",
+            "value": "2"
+          },
+          {
+            "label": "Sharingan · Three tomoe",
+            "value": "3"
+          },
+          {
+            "label": "Itachi Mangekyō",
+            "value": "5"
+          },
+          {
+            "label": "Madara Mangekyō",
+            "value": "4"
+          },
+          {
+            "label": "Kakashi / Obito · Kamui",
+            "value": "6"
+          },
+          {
+            "label": "Sasuke Mangekyō",
+            "value": "7"
+          },
+          {
+            "label": "Shin Sharingan",
+            "value": "14"
+          },
+          {
+            "label": "Rinnegan",
+            "value": "8"
+          },
+          {
+            "label": "Sasuke Rinnegan",
+            "value": "10"
+          },
+          {
+            "label": "Rinne Sharingan",
+            "value": "11"
+          },
+          {
+            "label": "Shisui Mangekyō",
+            "value": "15"
+          },
+          {
+            "label": "Sarada Sharingan",
+            "value": "9"
+          },
+          {
+            "label": "Izuna Mangekyō",
+            "value": "16"
+          },
+          {
+            "label": "Indra Mangekyō",
+            "value": "17"
+          },
+          {
+            "label": "Baru Mangekyō",
+            "value": "18"
+          },
+          {
+            "label": "Naka Mangekyō",
+            "value": "19"
+          }
+        ]
+      },
+      "palette": {
+        "index": 1,
+        "order": 101,
+        "text": "02 · Ink palette",
+        "type": "combo",
+        "value": "anime",
+        "options": [
+          {
+            "label": "Manga white",
+            "value": "mono"
+          },
+          {
+            "label": "Anime palette",
+            "value": "anime"
+          },
+          {
+            "label": "Custom ink",
+            "value": "custom"
+          }
+        ]
+      },
+      "inkcolor": {
+        "index": 2,
+        "order": 102,
+        "text": "Custom ink color",
+        "type": "color",
+        "value": "1 1 1"
+      },
+      "brightness": {
+        "index": 3,
+        "order": 103,
+        "text": "Eye illumination",
+        "type": "slider",
+        "value": 1.16,
+        "min": 0.62,
+        "max": 1.7,
+        "step": 0.02,
+        "fraction": true,
+        "precision": 2
+      },
+      "fill": {
+        "index": 4,
+        "order": 104,
+        "text": "Iris fill",
+        "type": "slider",
+        "value": 1,
+        "min": 0.5,
+        "max": 1.5,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "fibers": {
+        "index": 5,
+        "order": 105,
+        "text": "Iris fibers",
+        "type": "slider",
+        "value": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "symbol": {
+        "index": 6,
+        "order": 106,
+        "text": "Tomoe size",
+        "type": "slider",
+        "value": 1,
+        "min": 0.65,
+        "max": 1.35,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "rings": {
+        "index": 7,
+        "order": 107,
+        "text": "Ring definition",
+        "type": "slider",
+        "value": 1.1,
+        "min": 0.7,
+        "max": 1.5,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "spin": {
+        "index": 8,
+        "order": 108,
+        "text": "Iris rotation speed",
+        "type": "slider",
+        "value": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "click": {
+        "index": 9,
+        "order": 109,
+        "text": "Click · Iris animation strength",
+        "type": "slider",
+        "value": 1.5,
+        "min": 0,
+        "max": 3,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "size": {
+        "index": 10,
+        "order": 110,
+        "text": "Eye scale",
+        "type": "slider",
+        "value": 1,
+        "min": 0.45,
+        "max": 1.55,
+        "step": 0.01,
+        "fraction": true,
+        "precision": 2
+      },
+      "gaze": {
+        "index": 11,
+        "order": 111,
+        "text": "Gaze sensitivity",
+        "type": "slider",
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "ambient": {
+        "index": 12,
+        "order": 112,
+        "text": "Idle saccades",
+        "type": "bool",
+        "value": true
+      },
+      "autoblink": {
+        "index": 13,
+        "order": 113,
+        "text": "Automatic blinking",
+        "type": "bool",
+        "value": true
+      },
+      "blinkrate": {
+        "index": 14,
+        "order": 114,
+        "text": "Automatic blink interval (seconds)",
+        "type": "slider",
+        "value": 8,
+        "min": 2,
+        "max": 14,
+        "step": 0.5,
+        "fraction": true,
+        "precision": 1
+      },
+      "detail": {
+        "index": 15,
+        "order": 115,
+        "text": "ASCII resolution",
+        "type": "slider",
+        "value": 600,
+        "min": 200,
+        "max": 1000,
+        "step": 20,
+        "fraction": false,
+        "precision": 0
+      },
+      "contrast": {
+        "index": 16,
+        "order": 116,
+        "text": "Ink contrast",
+        "type": "slider",
+        "value": 0.8,
+        "min": 0.4,
+        "max": 1.2,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "softink": {
+        "index": 17,
+        "order": 117,
+        "text": "Soft motion / no flicker",
+        "type": "bool",
+        "value": false
+      },
+      "schemecolor": {
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "1 1 1",
+        "order": 0
+      },
+      "glow": {
+        "index": 18,
+        "order": 118,
+        "text": "Eye glow",
+        "type": "slider",
+        "value": 1.45,
+        "min": 0,
+        "max": 2.9,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "breath": {
+        "index": 19,
+        "order": 119,
+        "text": "Glow pulse speed",
+        "type": "slider",
+        "value": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "glowstyle": {
+        "index": 20,
+        "order": 120,
+        "text": "Eye bloom style",
+        "type": "combo",
+        "value": "3",
+        "options": [
+          {
+            "label": "Off",
+            "value": "0"
+          },
+          {
+            "label": "02 · Soft cornea",
+            "value": "1"
+          },
+          {
+            "label": "03 · Electric glow",
+            "value": "2"
+          },
+          {
+            "label": "05 · Deep halo",
+            "value": "3"
+          }
+        ]
+      },
+      "sclera": {
+        "index": 21,
+        "order": 121,
+        "text": "Sclera appearance",
+        "type": "combo",
+        "value": "2",
+        "options": [
+          {
+            "label": "Edo dark · Rinne forms",
+            "value": "0"
+          },
+          {
+            "label": "Ash grey · All eyes",
+            "value": "1"
+          },
+          {
+            "label": "Black · All eyes",
+            "value": "2"
+          },
+          {
+            "label": "Natural sclera",
+            "value": "3"
+          }
+        ]
+      },
+      "idledelay": {
+        "index": 22,
+        "order": 122,
+        "text": "Idle delay (seconds)",
+        "type": "slider",
+        "value": 6,
+        "min": 2,
+        "max": 10,
+        "step": 0.5,
+        "fraction": true,
+        "precision": 2
+      },
+      "idlerange": {
+        "index": 23,
+        "order": 123,
+        "text": "Idle saccade range",
+        "type": "slider",
+        "value": 0.65,
+        "min": 0,
+        "max": 1.3,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "idlefrequency": {
+        "index": 24,
+        "order": 124,
+        "text": "Idle saccade frequency",
+        "type": "slider",
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "spasmgap": {
+        "index": 25,
+        "order": 125,
+        "text": "Spasm · Mean interval (seconds)",
+        "type": "slider",
+        "value": 6,
+        "min": 0.5,
+        "max": 12,
+        "step": 0.5,
+        "fraction": true,
+        "precision": 2
+      },
+      "spasmvariation": {
+        "index": 26,
+        "order": 126,
+        "text": "Spasm · Random interval variation",
+        "type": "slider",
+        "value": 0.65,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "musicglow": {
+        "index": 27,
+        "order": 127,
+        "text": "Experimental · Music glow response",
+        "type": "slider",
+        "value": 0.7,
+        "min": 0,
+        "max": 1.4,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "musicmotion": {
+        "index": 28,
+        "order": 128,
+        "text": "Experimental · Music movement",
+        "type": "slider",
+        "value": 0.55,
+        "min": 0,
+        "max": 1.1,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      }
+    },
+    "supportsaudioprocessing": true
+  },
+  "preview": "preview.jpg",
+  "ratingsex": "none",
+  "ratingviolence": "none",
+  "supportsaudioprocessing": true,
+  "tags": [
+    "Abstract"
+  ],
+  "title": "Manga Eye — Interactive Dojutsu",
+  "type": "Web",
+  "version": 5
+}
