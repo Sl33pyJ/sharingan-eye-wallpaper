@@ -12,6 +12,7 @@ Download `downloads/manga-eye-wallpaper.zip` or copy the `wallpaper/` directory.
 
 - [Project site](https://sl33pyj.github.io/manga-eye-wallpaper/)
 - [Wallpaper Engine web editor guide](https://docs.wallpaperengine.io/en/web/first/gettingstarted.html)
+- [Support on Ko-fi](https://ko-fi.com/sl33pyt0ast)
 - [Credits and source licenses](CREDITS.md)
 
 ## Settings
@@ -20,4 +21,4 @@ Select an eye form and palette. Adjust bloom, iris detail, gaze and blink timing
 
 ## Credits
 
-See [CREDITS.md](CREDITS.md) for vector attribution and license terms. This is an independent fan project. Naruto names and designs belong to their respective rights holders. Cover artwork was generated for this project. The distribution uses a generated texture in place of the local reference image.
+See [CREDITS.md](CREDITS.md) for vector attribution and license terms. This is an independent fan project. Naruto names and designs belong to their respective rights holders. The cover and gallery images are renders of the wallpaper. The distribution uses a generated texture in place of the local reference image.
