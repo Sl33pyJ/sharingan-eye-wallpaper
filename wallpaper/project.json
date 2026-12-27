@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "Dark manga ink eye with animated, projected Sharingan and Rinnegan designs.",
+  "description": "Interactive manga ink eye wallpaper with customizable eye forms, bloom, gaze and music response.",
   "file": "index.html",
   "general": {
     "properties": {
@@ -448,7 +448,7 @@
   "tags": [
     "Abstract"
   ],
-  "title": "Manga Eye — Interactive Dojutsu",
+  "title": "Sharingan Eye — Interactive Dōjutsu",
   "type": "Web",
   "version": 5
 }

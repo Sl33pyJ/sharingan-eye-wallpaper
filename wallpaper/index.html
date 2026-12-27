@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Manga Eye — Interactive Dojutsu</title>
+<title>Sharingan Eye</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -740,6 +740,30 @@ void main(){
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     if(style>0 && reactiveGlow>0)finishBloom(style,reactiveGlow);
     requestAnimationFrame(frame);
+  }
+  // The project website can control the preview when explicitly embedded in the studio.
+  if(review.has('studio') && window.parent!==window){
+    let beatTimer=null;
+    const origin=location.origin;
+    const announce=()=>window.parent.postMessage({type:'sharingan-ready'},origin);
+    addEventListener('message',e=>{
+      if(e.origin!==origin || e.source!==window.parent || !e.data)return;
+      if(e.data.type==='sharingan-ping')announce();
+      if(e.data.type==='sharingan-properties' && e.data.properties && typeof e.data.properties==='object')
+        window.wallpaperPropertyListener.applyUserProperties(e.data.properties);
+      if(e.data.type==='sharingan-beat'){
+        if(beatTimer){clearInterval(beatTimer);beatTimer=null;}
+        if(e.data.enabled){
+          const start=performance.now()/1000;
+          beatTimer=setInterval(()=>{
+            const t=performance.now()/1000-start, beat=Math.exp(-((t*2)%1)*7);
+            const bins=Array.from({length:128},(_,i)=>Math.min(1,0.06+beat*(i%64<8?0.85:0.35)));
+            receiveAudio(bins);
+          },30);
+        }
+      }
+    });
+    announce();
   }
   requestAnimationFrame(frame);
 })();

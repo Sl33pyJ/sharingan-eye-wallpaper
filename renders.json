@@ -1,0 +1,142 @@
+[
+  {
+    "group": "eyemode",
+    "label": "Sharingan · One tomoe",
+    "src": "assets/renders/eyemode-1.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Sharingan · Two tomoe",
+    "src": "assets/renders/eyemode-2.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Sharingan · Three tomoe",
+    "src": "assets/renders/eyemode-3.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Itachi Mangekyō",
+    "src": "assets/renders/eyemode-5.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Madara Mangekyō",
+    "src": "assets/renders/eyemode-4.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Kakashi / Obito · Kamui",
+    "src": "assets/renders/eyemode-6.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Sasuke Mangekyō",
+    "src": "assets/renders/eyemode-7.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Shin Sharingan",
+    "src": "assets/renders/eyemode-14.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Rinnegan",
+    "src": "assets/renders/eyemode-8.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Sasuke Rinnegan",
+    "src": "assets/renders/eyemode-10.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Rinne Sharingan",
+    "src": "assets/renders/eyemode-11.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Shisui Mangekyō",
+    "src": "assets/renders/eyemode-15.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Sarada Sharingan",
+    "src": "assets/renders/eyemode-9.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Izuna Mangekyō",
+    "src": "assets/renders/eyemode-16.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Indra Mangekyō",
+    "src": "assets/renders/eyemode-17.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Baru Mangekyō",
+    "src": "assets/renders/eyemode-18.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Naka Mangekyō",
+    "src": "assets/renders/eyemode-19.jpg"
+  },
+  {
+    "group": "glowstyle",
+    "label": "Off",
+    "src": "assets/renders/glowstyle-0.jpg"
+  },
+  {
+    "group": "glowstyle",
+    "label": "02 · Soft cornea",
+    "src": "assets/renders/glowstyle-1.jpg"
+  },
+  {
+    "group": "glowstyle",
+    "label": "03 · Electric glow",
+    "src": "assets/renders/glowstyle-2.jpg"
+  },
+  {
+    "group": "glowstyle",
+    "label": "05 · Deep halo",
+    "src": "assets/renders/glowstyle-3.jpg"
+  },
+  {
+    "group": "sclera",
+    "label": "Edo dark · Rinne forms",
+    "src": "assets/renders/sclera-0.jpg"
+  },
+  {
+    "group": "sclera",
+    "label": "Ash grey · All eyes",
+    "src": "assets/renders/sclera-1.jpg"
+  },
+  {
+    "group": "sclera",
+    "label": "Black · All eyes",
+    "src": "assets/renders/sclera-2.jpg"
+  },
+  {
+    "group": "sclera",
+    "label": "Natural sclera",
+    "src": "assets/renders/sclera-3.jpg"
+  },
+  {
+    "group": "palette",
+    "label": "Manga white",
+    "src": "assets/renders/palette-mono.jpg"
+  },
+  {
+    "group": "palette",
+    "label": "Anime palette",
+    "src": "assets/renders/palette-anime.jpg"
+  },
+  {
+    "group": "palette",
+    "label": "Custom ink",
+    "src": "assets/renders/palette-custom.jpg"
+  }
+]
