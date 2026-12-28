@@ -2,11 +2,11 @@
 
 # Sharingan Eye
 
-**Interactive manga ink wallpaper with animated eyes, luminous bloom and music response.**
+**Unified Sharingan, Rinnegan and Dōjutsu wallpaper with animated eye cycling.**
 
 ![Crimson Sharingan Eye wallpaper render](assets/cover.jpg)
 
-[Download Sharingan](downloads/sharingan-eye-wallpaper.zip) · [Download Dōjutsu](downloads/dojutsu-other-forms.zip) · [Eye renders](#eye-render-gallery) · [Settings](#wallpaper-settings) · [Ko-fi](https://ko-fi.com/sl33pyt0ast)
+[Download unified wallpaper](downloads/sharingan-eye-wallpaper.zip) · [Eye renders](#eye-render-gallery) · [Settings](#wallpaper-settings) · [Ko-fi](https://ko-fi.com/sl33pyt0ast)
 
 </div>
 
@@ -52,25 +52,27 @@ Each image is a render of the web wallpaper. The cover is a render of the update
 | --- | --- |
 | ![Naka Mangekyō](assets/renders/eyemode-19.jpg) | ![Fugaku Mangekyō](assets/renders/eyemode-20.jpg) |
 
-### Bloom styles
+### Animated eye bloom
 
-| Off | 02 · Soft cornea |
-| --- | --- |
-| ![Off](assets/renders/glowstyle-0.jpg) | ![02 · Soft cornea](assets/renders/glowstyle-1.jpg) |
+Choose any bloom style and optionally enable **Use custom bloom color** to set its color independently of the iris. The glow intensity, pulse speed and music response remain adjustable.
 
-| 03 · Electric glow | 05 · Deep halo |
-| --- | --- |
-| ![03 · Electric glow](assets/renders/glowstyle-2.jpg) | ![05 · Deep halo](assets/renders/glowstyle-3.jpg) |
+![Bloom comparison](assets/effects/Bloom%20comparison.png)
+
+[Ember pulse](assets/effects/b1.mp4) · [Lunar bloom](assets/effects/b2.mp4) · [Plasma streak](assets/effects/b3.mp4) · [Breathing corona](assets/effects/b4.mp4) · [Astral ripple](assets/effects/b5.mp4)
+
+The original choices remain available as Off, Soft cornea, Electric glow and Deep halo.
 
 ### Sclera appearances
 
-| Edo dark · Rinne forms | Ash grey · All eyes |
-| --- | --- |
-| ![Edo dark · Rinne forms](assets/renders/sclera-0.jpg) | ![Ash grey · All eyes](assets/renders/sclera-1.jpg) |
+Choose a sclera appearance and enable **Use custom sclera color** to select a separate color. The tint preserves the selected pattern and shading.
 
-| Black · All eyes | Natural sclera |
-| --- | --- |
-| ![Black · All eyes](assets/renders/sclera-2.jpg) | ![Natural sclera](assets/renders/sclera-3.jpg) |
+![Sclera comparison](assets/effects/Sclera%20comparison.png)
+
+[Ember veins](assets/effects/s1.mp4) · [Lunar porcelain](assets/effects/s2.mp4) · [Abyss currents](assets/effects/s3.mp4) · [Violet capillaries](assets/effects/s4.mp4) · [Astral flecks](assets/effects/s5.mp4)
+
+The original choices remain available as Edo dark, Ash grey, Black and Natural sclera.
+
+Both custom color switches default to off. The previews show Sharingan with the default style colors.
 
 ### Ink palettes
 
@@ -97,9 +99,9 @@ Each image is a render of the web wallpaper. The cover is a render of the update
 
 ## Dōjutsu Eye — Other Forms
 
-A separate wallpaper with its own properties. Ranmaru and Shion are interpretive studies.
+These forms are now included in the unified wallpaper. Ranmaru and Shion are interpretive studies.
 
-[Download Dōjutsu](downloads/dojutsu-other-forms.zip) · [Project files](other-forms/)
+[Unified project files](wallpaper/)
 
 | Byakugan | Jōgan |
 | --- | --- |
@@ -119,17 +121,22 @@ A separate wallpaper with its own properties. Ranmaru and Shion are interpretive
 
 ## Wallpaper settings
 
-Both wallpapers retain music-reactive glow. Music-driven gaze movement has been removed. Mouse tracking, click animation, blinking and idle glances remain adjustable.
+The unified wallpaper starts with Sharingan and cycles through all 31 forms on automatic blinks by default. Choose next, random, mixed or off under Blink · Cycle eye forms. Corneal glare toggles white reflections independently of the colored bloom. Music affects glow only.
 
-### Sharingan & Rinnegan
+### Unified wallpaper
 
 [Project configuration](wallpaper/project.json)
 
 | Setting | Default | Range or choices |
 | --- | --- | --- |
-| 01 · Eye form | Sasuke Rinnegan | Sharingan · One tomoe, Sharingan · Two tomoe, Sharingan · Three tomoe, Itachi Mangekyō, Madara Mangekyō, Kakashi / Obito · Kamui, Sasuke Mangekyō, Shin Sharingan, Rinnegan, Sasuke Rinnegan, Rinne Sharingan, Shisui Mangekyō, Sarada Sharingan, Izuna Mangekyō, Indra Mangekyō, Baru Mangekyō, Naka Mangekyō, Fugaku Mangekyō, Madara · Eternal Mangekyō, Sasuke · Eternal Mangekyō, Naori · reference, Nanashi · reference, Rai · reference |
+| 01 · Eye form | Sharingan · Three tomoe | Sharingan · One tomoe, Sharingan · Two tomoe, Sharingan · Three tomoe, Itachi Mangekyō, Madara Mangekyō, Kakashi / Obito · Kamui, Sasuke Mangekyō, Shin Sharingan, Rinnegan, Sasuke Rinnegan, Rinne Sharingan, Shisui Mangekyō, Sarada Sharingan, Izuna Mangekyō, Indra Mangekyō, Baru Mangekyō, Naka Mangekyō, Fugaku Mangekyō, Madara · Eternal Mangekyō, Sasuke · Eternal Mangekyō, Naori · reference, Nanashi · reference, Rai · reference, Byakugan, Jōgan, Tenseigan, Kokugan, Senrigan, Ketsuryūgan, Ranmaru · red glow study, Shion · vision study |
 | 02 · Ink palette | Anime palette | Manga white, Anime palette, Custom ink |
 | Custom ink color | 1 1 1 | RGB |
+| White glare · Corneal reflections | Off | On / Off |
+| Blink · Cycle eye forms | Next form | Off, Next form, Random form, Mix next and random |
+| Eyelid opening | 0.53 | 0.4–0.72 |
+| Pupil settling | 0.65 | 0–1.5 |
+| Idle vertical movement | 0.08 | 0–0.4 |
 | Eye illumination | 1.16 | 0.62–1.7 |
 | Iris fill | 1 | 0.5–1.5 |
 | Iris fibers | 2 | 0–4 |
@@ -148,64 +155,27 @@ Both wallpapers retain music-reactive glow. Music-driven gaze movement has been 
 | Scheme color | 1 1 1 | RGB |
 | Eye glow | 1.45 | 0–2.9 |
 | Glow pulse speed | 2 | 0–4 |
-| Eye bloom style | 05 · Deep halo | Off, 02 · Soft cornea, 03 · Electric glow, 05 · Deep halo |
-| Sclera appearance | Black · All eyes | Edo dark · Rinne forms, Ash grey · All eyes, Black · All eyes, Natural sclera |
+| Eye bloom style | Deep halo | Off, Soft cornea, Electric glow, Deep halo, Ember pulse, Lunar bloom, Plasma streak, Breathing corona, Astral ripple |
+| Sclera appearance | Black · All eyes | Edo dark, Ash grey, Black, Natural, Ember veins, Lunar porcelain, Abyss currents, Violet capillaries, Astral flecks |
+| Use custom bloom color | Off | On / Off |
+| Bloom color | 1 0.12 0.24 | RGB |
+| Use custom sclera color | Off | On / Off |
+| Sclera color | 0.5 0.2 0.8 | RGB |
 | Idle delay (seconds) | 6 | 2–10 |
 | Idle saccade range | 0.65 | 0–1.3 |
 | Idle saccade frequency | 1 | 0–2 |
 | Spasm · Mean interval (seconds) | 6 | 0.5–12 |
 | Spasm · Random interval variation | 0.65 | 0–1 |
 | Music glow response | 0.7 | 0–1.4 |
-| Blink · Eye switching | Off | Off, Next form, Random form, Mix next and random |
+| Blink · Cycle eye forms | Next form | Off, Next form, Random form, Mix next and random |
 | Blink · Transition duration (seconds) | 1.15 | 0.6–2.5 |
 | Eyelid opening | 0.53 | 0.4–0.72 |
 | Pupil settling | 0.65 | 0–1.5 |
 | Idle vertical movement | 0.08 | 0–0.4 |
 
-### Dōjutsu · Other Forms
-
-[Project configuration](other-forms/project.json)
-
-| Setting | Default | Range or choices |
-| --- | --- | --- |
-| 01 · Eye form | Byakugan | Byakugan, Jōgan, Tenseigan, Kokugan, Senrigan, Ketsuryūgan, Ranmaru · red glow study, Shion · vision study |
-| 02 · Ink palette | Anime palette | Manga white, Anime palette, Custom ink |
-| Custom ink color | 1 1 1 | RGB |
-| Eye illumination | 1.6 | 0.62–1.7 |
-| Iris fill | 1 | 0.5–1.5 |
-| Iris fibers | 2 | 0–4 |
-| Tomoe size | 1 | 0.65–1.35 |
-| Ring definition | 1.1 | 0.7–1.5 |
-| Iris rotation speed | 2 | 0–4 |
-| Click · Iris animation strength | 1.5 | 0–3 |
-| Eye scale | 0.72 | 0.45–1.55 |
-| Gaze sensitivity | 1 | 0–2 |
-| Idle saccades | On | On / Off |
-| Automatic blinking | On | On / Off |
-| Automatic blink interval (seconds) | 8 | 2–14 |
-| ASCII resolution | 850 | 200–1000 |
-| Ink contrast | 0.88 | 0.4–1.2 |
-| Soft motion / no flicker | Off | On / Off |
-| Scheme color | 1 1 1 | RGB |
-| Eye glow | 2.4 | 0–2.9 |
-| Glow pulse speed | 2 | 0–4 |
-| Eye bloom style | 05 · Deep halo | Off, 02 · Soft cornea, 03 · Electric glow, 05 · Deep halo |
-| Sclera appearance | Ash grey · All eyes | Edo dark · Rinne forms, Ash grey · All eyes, Black · All eyes, Natural sclera |
-| Idle delay (seconds) | 6 | 2–10 |
-| Idle saccade range | 0.65 | 0–1.3 |
-| Idle saccade frequency | 1 | 0–2 |
-| Spasm · Mean interval (seconds) | 6 | 0.5–12 |
-| Spasm · Random interval variation | 0.65 | 0–1 |
-| Music glow response | 0.7 | 0–1.4 |
-| Eyelid opening | 0.53 | 0.4–0.72 |
-| Pupil settling | 0.65 | 0–1.5 |
-| Idle vertical movement | 0.08 | 0–0.4 |
-
-Both projects use locally shaded skin, moving lid folds and tapered lashes. The dark ASCII surround remains part of the render.
-
 ## Install
 
-1. Download either ZIP above and extract it.
+1. Download the unified wallpaper ZIP above and extract it.
 2. Keep the project files together. Open the project in a compatible web wallpaper host or the Wallpaper Engine web editor.
 3. Enable audio response in the host for reactive glow.
 
@@ -213,4 +183,4 @@ Both projects use locally shaded skin, moving lid folds and tapered lashes. The 
 
 ## Credits
 
-Independent fan project. Naruto names and designs belong to their respective rights holders. See [Sharingan credits](CREDITS.md) and [Dōjutsu credits](other-forms/CREDITS.md).
+Independent fan project. Naruto names and designs belong to their respective rights holders. See [Sharingan credits](CREDITS.md) and [Dōjutsu study credits](wallpaper/sources/other-forms/CREDITS.md).

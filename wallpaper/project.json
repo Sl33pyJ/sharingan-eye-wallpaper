@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "Animated manga ink Sharingan and Rinnegan eye forms.",
+  "description": "Unified animated Sharingan, Rinnegan and Dōjutsu eye collection.",
   "file": "index.html",
   "general": {
     "properties": {
@@ -9,7 +9,7 @@
         "order": 100,
         "text": "01 · Eye form",
         "type": "combo",
-        "value": "10",
+        "value": "3",
         "options": [
           {
             "label": "Sharingan · One tomoe",
@@ -102,6 +102,38 @@
           {
             "label": "Rai · reference",
             "value": "25"
+          },
+          {
+            "label": "Byakugan",
+            "value": "26"
+          },
+          {
+            "label": "Jōgan",
+            "value": "27"
+          },
+          {
+            "label": "Tenseigan",
+            "value": "28"
+          },
+          {
+            "label": "Kokugan",
+            "value": "29"
+          },
+          {
+            "label": "Senrigan",
+            "value": "30"
+          },
+          {
+            "label": "Ketsuryūgan",
+            "value": "31"
+          },
+          {
+            "label": "Ranmaru · red glow study",
+            "value": "12"
+          },
+          {
+            "label": "Shion · vision study",
+            "value": "13"
           }
         ]
       },
@@ -350,6 +382,26 @@
           {
             "label": "05 · Deep halo",
             "value": "3"
+          },
+          {
+            "label": "04 · Ember pulse",
+            "value": "4"
+          },
+          {
+            "label": "05 · Lunar bloom",
+            "value": "5"
+          },
+          {
+            "label": "06 · Plasma streak",
+            "value": "6"
+          },
+          {
+            "label": "07 · Breathing corona",
+            "value": "7"
+          },
+          {
+            "label": "08 · Astral ripple",
+            "value": "8"
           }
         ]
       },
@@ -375,6 +427,26 @@
           {
             "label": "Natural sclera",
             "value": "3"
+          },
+          {
+            "label": "Ember veins",
+            "value": "4"
+          },
+          {
+            "label": "Lunar porcelain",
+            "value": "5"
+          },
+          {
+            "label": "Abyss currents",
+            "value": "6"
+          },
+          {
+            "label": "Violet capillaries",
+            "value": "7"
+          },
+          {
+            "label": "Astral flecks",
+            "value": "8"
           }
         ]
       },
@@ -453,9 +525,9 @@
       "blinkswitch": {
         "index": 28,
         "order": 128,
-        "text": "Blink · Eye switching",
+        "text": "Blink · Cycle eye forms",
         "type": "combo",
-        "value": "off",
+        "value": "next",
         "options": [
           {
             "label": "Off",
@@ -522,6 +594,41 @@
         "step": 0.01,
         "fraction": true,
         "precision": 2
+      },
+      "glare": {
+        "index": 33,
+        "order": 133,
+        "text": "White glare · Corneal reflections",
+        "type": "bool",
+        "value": false
+      },
+      "custombloom": {
+        "index": 34,
+        "order": 134,
+        "text": "Use custom bloom color",
+        "type": "bool",
+        "value": false
+      },
+      "bloomcolor": {
+        "index": 35,
+        "order": 135,
+        "text": "Bloom color",
+        "type": "color",
+        "value": "1 0.12 0.24"
+      },
+      "customsclera": {
+        "index": 36,
+        "order": 136,
+        "text": "Use custom sclera color",
+        "type": "bool",
+        "value": false
+      },
+      "scleracolor": {
+        "index": 37,
+        "order": 137,
+        "text": "Sclera color",
+        "type": "color",
+        "value": "0.5 0.2 0.8"
       }
     },
     "supportsaudioprocessing": true

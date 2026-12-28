@@ -21,7 +21,7 @@ The review uses the Narutopedia Sharingan and Mangekyō references for design co
 
 One and two tomoe, Shin, Rinnegan, Sasuke Rinnegan, Rinne Sharingan and Sarada use hand-drawn masks based on the supplied diagrams. These are approximations and have not been verified against production artwork. Sarada here denotes the eight-point design in the supplied reference.
 
-Kakashi and Obito share the Kamui design represented in this review. The set is a selection of designs, not an exhaustive catalog. The installed wallpaper remains unchanged.
+Kakashi and Obito share the Kamui design represented in this review. The set is a selection of designs, not an exhaustive catalog.
 
 Source SVGs remain in sources/. Adapted masks derived from CC BY-SA vectors are available under the corresponding CC BY-SA license. Naruto characters and designs belong to their respective rights holders.
 
@@ -31,4 +31,8 @@ Fugaku is an anime interpretation. Madara and Sasuke Eternal, Naori, Nanashi and
 
 ## Collection split
 
-Sharingan, Mangekyō, Rinne Sharingan and Rinnegan variants remain in this project. Other eye families are in the separate Dōjutsu Eye Wallpaper project.
+The unified collection includes Sharingan, Rinnegan and other Dōjutsu families. Additional study references are in sources/other-forms/review-studies.
+
+## Dōjutsu study references
+
+See sources/other-forms/review-studies for the additional eye studies and attribution. Ranmaru and Shion are interpretive color studies.
