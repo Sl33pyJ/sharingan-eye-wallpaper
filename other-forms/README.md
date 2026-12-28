@@ -1,7 +1,7 @@
 # Dōjutsu Eye — Other Forms
 
-A separate animated manga ink wallpaper featuring Byakugan, Jōgan, Tenseigan, Kokugan, Senrigan, Ketsuryūgan, Ranmaru and Shion studies. Sharingan and Rinnegan forms remain in the original wallpaper.
+Animated ASCII manga ink with Byakugan, Jōgan, Tenseigan, Kokugan, Senrigan, Ketsuryūgan, Ranmaru and Shion studies. Ranmaru and Shion are interpretive designs.
 
-The Ranmaru and Shion forms are interpretive studies. Ranmaru uses a red glow and radial iris detail. Shion uses violet concentric vision rings. Tenseigan and other geometric masks are stylized interpretations. The same gaze, blinking, idle movement, music response and bloom controls are available as in the original. See CREDITS.md and sources/review-studies for references.
+The eye has local lid and skin movement, orbital shading and adjustable glow. Mouse tracking, click animation, automatic blinking and idle gaze are available. Music affects glow only.
 
-Import this folder as a web wallpaper in a compatible host. project.json is the Wallpaper Engine project configuration.
+Open index.html in a compatible web wallpaper host with all files together. See CREDITS.md for attribution.

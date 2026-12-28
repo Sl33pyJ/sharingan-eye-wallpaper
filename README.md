@@ -12,7 +12,7 @@
 
 ## Eye render gallery
 
-Each image is a render of the web wallpaper. The cover is the supplied crimson render.
+Each image is a render of the web wallpaper. The cover is a render of the updated wallpaper.
 
 ### Eye forms
 
@@ -128,7 +128,6 @@ Both wallpapers retain music-reactive glow. Music-driven gaze movement has been 
 | Setting | Default | Range or choices |
 | --- | --- | --- |
 | 01 · Eye form | Sasuke Rinnegan | Sharingan · One tomoe, Sharingan · Two tomoe, Sharingan · Three tomoe, Itachi Mangekyō, Madara Mangekyō, Kakashi / Obito · Kamui, Sasuke Mangekyō, Shin Sharingan, Rinnegan, Sasuke Rinnegan, Rinne Sharingan, Shisui Mangekyō, Sarada Sharingan, Izuna Mangekyō, Indra Mangekyō, Baru Mangekyō, Naka Mangekyō, Fugaku Mangekyō, Madara · Eternal Mangekyō, Sasuke · Eternal Mangekyō, Naori · reference, Nanashi · reference, Rai · reference |
-| Scheme color | 1 1 1 | RGB |
 | 02 · Ink palette | Anime palette | Manga white, Anime palette, Custom ink |
 | Custom ink color | 1 1 1 | RGB |
 | Eye illumination | 1.16 | 0.62–1.7 |
@@ -143,9 +142,10 @@ Both wallpapers retain music-reactive glow. Music-driven gaze movement has been 
 | Idle saccades | On | On / Off |
 | Automatic blinking | On | On / Off |
 | Automatic blink interval (seconds) | 8 | 2–14 |
-| ASCII resolution | 600 | 200–1000 |
-| Ink contrast | 0.8 | 0.4–1.2 |
+| ASCII resolution | 850 | 200–1000 |
+| Ink contrast | 0.88 | 0.4–1.2 |
 | Soft motion / no flicker | Off | On / Off |
+| Scheme color | 1 1 1 | RGB |
 | Eye glow | 1.45 | 0–2.9 |
 | Glow pulse speed | 2 | 0–4 |
 | Eye bloom style | 05 · Deep halo | Off, 02 · Soft cornea, 03 · Electric glow, 05 · Deep halo |
@@ -156,15 +156,19 @@ Both wallpapers retain music-reactive glow. Music-driven gaze movement has been 
 | Spasm · Mean interval (seconds) | 6 | 0.5–12 |
 | Spasm · Random interval variation | 0.65 | 0–1 |
 | Music glow response | 0.7 | 0–1.4 |
+| Blink · Eye switching | Off | Off, Next form, Random form, Mix next and random |
+| Blink · Transition duration (seconds) | 1.15 | 0.6–2.5 |
+| Eyelid opening | 0.53 | 0.4–0.72 |
+| Pupil settling | 0.65 | 0–1.5 |
+| Idle vertical movement | 0.08 | 0–0.4 |
 
-### Other Forms
+### Dōjutsu · Other Forms
 
 [Project configuration](other-forms/project.json)
 
 | Setting | Default | Range or choices |
 | --- | --- | --- |
 | 01 · Eye form | Byakugan | Byakugan, Jōgan, Tenseigan, Kokugan, Senrigan, Ketsuryūgan, Ranmaru · red glow study, Shion · vision study |
-| Scheme color | 1 1 1 | RGB |
 | 02 · Ink palette | Anime palette | Manga white, Anime palette, Custom ink |
 | Custom ink color | 1 1 1 | RGB |
 | Eye illumination | 1.6 | 0.62–1.7 |
@@ -179,9 +183,10 @@ Both wallpapers retain music-reactive glow. Music-driven gaze movement has been 
 | Idle saccades | On | On / Off |
 | Automatic blinking | On | On / Off |
 | Automatic blink interval (seconds) | 8 | 2–14 |
-| ASCII resolution | 400 | 200–1000 |
-| Ink contrast | 0.8 | 0.4–1.2 |
+| ASCII resolution | 850 | 200–1000 |
+| Ink contrast | 0.88 | 0.4–1.2 |
 | Soft motion / no flicker | Off | On / Off |
+| Scheme color | 1 1 1 | RGB |
 | Eye glow | 2.4 | 0–2.9 |
 | Glow pulse speed | 2 | 0–4 |
 | Eye bloom style | 05 · Deep halo | Off, 02 · Soft cornea, 03 · Electric glow, 05 · Deep halo |
@@ -192,6 +197,11 @@ Both wallpapers retain music-reactive glow. Music-driven gaze movement has been 
 | Spasm · Mean interval (seconds) | 6 | 0.5–12 |
 | Spasm · Random interval variation | 0.65 | 0–1 |
 | Music glow response | 0.7 | 0–1.4 |
+| Eyelid opening | 0.53 | 0.4–0.72 |
+| Pupil settling | 0.65 | 0–1.5 |
+| Idle vertical movement | 0.08 | 0–0.4 |
+
+Both projects use locally shaded skin, moving lid folds and tapered lashes. The dark ASCII surround remains part of the render.
 
 ## Install
 

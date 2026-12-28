@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Manga Eye — Interactive Dojutsu</title>
+<title>Sharingan &amp; Rinnegan Wallpaper</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -48,7 +48,7 @@
     return;
   }
 
-  const cfg={"mode":10,"palette":"anime","color":[1,1,1],"brightness":1.16,"fill":1,"fibers":2,"symbol":1,"rings":1.1,"contrast":0.8,"detail":600,"size":1,"gaze":1,"spin":2,"click":1.5,"blink":true,"blinkRate":8,"softInk":false,"ambient":true,"glow":1.45,"breath":2,"glowStyle":3,"sclera":2,"idleDelay":6,"idleRange":0.65,"idleFrequency":1,"spasmGap":6,"spasmVariation":0.65,"musicGlow":0.7};
+  const cfg={"mode":10,"palette":"anime","color":[1,1,1],"brightness":1.16,"fill":1,"fibers":2,"symbol":1,"rings":1.1,"contrast":0.88,"detail":850,"size":1,"gaze":1,"spin":2,"click":1.5,"blink":true,"blinkRate":8,"softInk":false,"ambient":true,"glow":1.45,"breath":2,"glowStyle":3,"sclera":2,"idleDelay":6,"idleRange":0.65,"idleFrequency":1,"spasmGap":6,"spasmVariation":0.65,"musicGlow":0.7,"blinkSwitch":"off","switchDuration":1.15,"lidOpen":0.53,"pupilWobble":0.65,"idleVertical":0.08};
   function compileShader(type, src) {
     const sh = gl.createShader(type);
     gl.shaderSource(sh, src);
@@ -181,7 +181,10 @@ uniform float u_lid_open;
 uniform float u_threat;
 uniform float u_glitch_pulse;
 uniform float u_iris_mode;
+uniform float u_previous_mode;
+uniform float u_form_mix;
 uniform float u_iris_spin;
+uniform vec2 u_pupil_wobble;
 uniform float u_iris_activity;
 uniform float u_glow;
 uniform float u_glow_style;
@@ -219,6 +222,44 @@ float hash21(vec2 p) {
   return fract(p.x * p.y);
 }
 
+// Smooth, stable tissue texture in face coordinates.
+float tissueNoise(vec2 p) {
+  vec2 i=floor(p), f=fract(p);
+  f=f*f*(3.0-2.0*f);
+  return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),
+             mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y);
+}
+// Elliptical surface relief and its analytic slope.
+void faceBulge(vec2 p, vec2 center, vec2 width, float height, inout float z, inout vec2 slope) {
+  vec2 q=(p-center)/width;
+  float h=height*exp(-dot(q,q));
+  z+=h;
+  slope+=-2.0*h*q/width;
+}
+
+// Tapered lash strands, attached to the moving lid margin.
+float lashStrands(float x, float d, float lower) {
+  if(d<0.0 || d>0.38) return 0.0;
+  float spacing=mix(0.030,0.043,lower);
+  float cell=floor(x/spacing);
+  float ink=0.0;
+  for(int j=-2;j<=2;j++){
+    float id=cell+float(j);
+    float rnd=hash21(vec2(id,3.7+lower));
+    float rnd2=hash21(vec2(id+9.1,7.3+lower));
+    float root=(id+0.15+0.70*rnd)*spacing;
+    float len=mix(0.14,0.27,rnd2)*mix(1.0,0.56,lower);
+    float t=d/len;
+    if(t<1.0){
+      float bend=(0.045*x+0.020*(rnd-0.5))*t + 0.026*t*t;
+      float width=mix(0.0065,0.0012,t);
+      float strand=(1.0-smoothstep(width*0.35,width*1.6,abs(x-root-bend)))
+                    *(1.0-smoothstep(0.78,1.0,t));
+      ink=max(ink,strand);
+    }
+  }
+  return ink;
+}
 vec3 aces(vec3 x) {
   return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
 }
@@ -316,13 +357,13 @@ void main() {
   float gazeLidShift = u_pitch * 0.30;
   float cornerY = gazeLidShift * 0.22;
   float midShift = gazeLidShift * 0.38 * arch * openFactor;
-  float upperY = cornerY + midShift - u_lid_open * 0.90 * arch;
-  float lowerY = cornerY + midShift + u_lid_open * 0.78 * arch;
+  float upperY = cornerY + midShift - u_lid_open * 0.90 * arch * (1.0-0.17*tiltX);
+  float lowerY = cornerY + midShift + u_lid_open * 0.78 * arch * (1.0+0.09*tiltX);
   bool insideLids = (u_lid_open > 0.012) && (tiltY > upperY) && (tiltY < lowerY) && (absTiltX < 1.46);
 
   float pixMidShift = gazeLidShift * 0.38 * pixArch * openFactor;
-  float pixUpperY = cornerY + pixMidShift - u_lid_open * 0.90 * pixArch;
-  float pixLowerY = cornerY + pixMidShift + u_lid_open * 0.78 * pixArch;
+  float pixUpperY = cornerY + pixMidShift - u_lid_open * 0.90 * pixArch * (1.0-0.17*pixTiltX);
+  float pixLowerY = cornerY + pixMidShift + u_lid_open * 0.78 * pixArch * (1.0+0.09*pixTiltX);
   bool pixInsideLids = (u_lid_open > 0.012) && (pixTiltY > pixUpperY) && (pixTiltY < pixLowerY) && (pixAbsX < 1.46);
 
   float cy = cos(-u_yaw), sy = sin(-u_yaw);
@@ -330,7 +371,17 @@ void main() {
   float irisOuter = u_iris_mode < 0.5 ? 0.34 : 0.20;
   float pupilR = irisOuter * (u_iris_mode > 7.5 ? 0.12 : 0.19) * u_pupil_scale;
 
+  // Corneal reflections live on the visible globe, independently of iris rotation.
+  vec3 globeNormal = normalize(vec3(nx, ny, max(nz, 0.001)));
+  vec3 reflected = reflect(vec3(0.0, 0.0, -1.0), globeNormal);
+  vec2 envUV = reflected.xy / max(0.25, reflected.z);
+  vec2 softbox = (envUV - vec2(-0.31, -0.37)) / vec2(0.115, 0.070);
+  vec2 pinlight = (envUV - vec2(0.29, 0.12)) / vec2(0.035, 0.035);
+  float cornealGlint = (1.0-smoothstep(0.72,1.18,length(softbox))) * 0.90
+                    + exp(-dot(pinlight,pinlight)) * 0.42;
+  float cornealSheen = pow(max(0.0,dot(globeNormal,normalize(vec3(-0.20,-0.23,1.0)))),36.0)*0.065;
   float wetReflection = 0.0;
+  float ocularSurface = 0.0;
   int toneMode = 0;
   float ocularTint = 0.0;
   float lum = 0.02;
@@ -354,17 +405,21 @@ void main() {
     bool darkSclera = (u_sclera < 0.5 && rinneForm) || (u_sclera >= 0.5 && u_sclera < 2.5);
     bool keepRinneTint = u_sclera >= 2.5 && rinneForm;
     if (rad >= irisOuter && !keepRinneTint) {
-      float veins = pow(abs(sin(ang * 15.0 + sin(rad * 24.0) * 2.3)), 10.0);
-      float splat = hashNoise(uIris * 28.0, vIris * 28.0, 3.1);
-      float sh = clamp(0.86 - (rad - irisOuter) * 1.18 - 0.22 * (1.0 - nz), 0.18, 0.88);
-      if (darkSclera) {
-        float charcoal = u_sclera > 1.5 ? 0.19 : 0.38;
-        sh = clamp(charcoal - 0.10 * (1.0 - nz) - 0.045 * (rad - irisOuter), 0.075, charcoal);
-        // Ash-grey sclera with faint veins and a cool, wet surface.
-        vec2 wet = (vec2(du,dv) - vec2(-0.15,-0.06)) / vec2(0.055,0.015);
-        sh += 0.18 * exp(-dot(wet,wet));
-      }
-      lum = splat > 0.88 ? 0.02 : sh * (1.0 - 0.26 * veins);
+      ocularSurface = 1.0;
+      // The sclera curves away at the corners and beneath the upper lid.
+      float keyLight = max(0.0,dot(globeNormal,normalize(vec3(-0.30,-0.36,1.0))));
+      float edge = smoothstep(0.62,1.25,abs(tiltX));
+      float branch = ang*21.0 + 1.8*sin(rad*29.0+ang*3.0) + 0.8*sin(rad*63.0-ang*5.0);
+      float vessels = pow(abs(sin(branch)),34.0) * smoothstep(0.05,0.65,edge);
+      float fine = hashNoise(uIris*65.0,vIris*65.0,1.7)-0.5;
+      float base = darkSclera ? (u_sclera > 1.5 ? 0.20 : 0.32) : 0.54;
+      lum = base * (0.50 + 0.50*keyLight) * (1.0-0.42*edge)
+            * (1.0-0.22*vessels) + fine*0.024;
+      // A narrow tear meniscus catches light along the lower lid.
+      float tear = exp(-pow(abs(lowerY-tiltY-0.026)/0.014,2.0));
+      lum += tear * (0.075+0.07*keyLight) * (1.0-0.65*edge);
+      wetReflection = min(0.8,cornealGlint*0.55);
+      lum += cornealSheen*0.55;
       toneMode = 0;
     } else {
       ocularTint = 2.0;
@@ -372,73 +427,114 @@ void main() {
       float radius = rad / irisOuter;
       float theta = ang + u_iris_spin;
       vec2 q = vec2(cos(theta), sin(theta)) * radius;
-      vec2 h = vec2(du + 0.047, dv + 0.047);
-      vec2 hr = vec2(h.x * 0.94 + h.y * 0.34, -h.x * 0.34 + h.y * 0.94);
-      vec2 box = hr / vec2(0.055, 0.019);
-      vec2 pin = (vec2(du,dv) - vec2(0.058,0.038)) / vec2(0.012,0.009);
-      float wetAmount = u_glow_style < 0.5 ? 0.0 : (u_glow_style < 1.5 ? 0.65 : (u_glow_style < 2.5 ? 0.85 : 0.55));
-      wetReflection = min(1.0, (0.76*exp(-dot(box,box)) + 0.85*exp(-dot(pin,pin))) * wetAmount);
-      float fiber = 0.5 + 0.25*sin(ang*83.0 + rad*56.0)
-                        + 0.16*sin(ang*139.0 - rad*80.0);
-      float sphere = 0.65 + 0.35*max(0.0, dot(normalize(vec3(x1,y2,max(z2,0.001))), normalize(vec3(-0.25,-0.28,1.0))));
-      float rim = 1.0 - 0.70 * smoothstep(0.90, 1.0, radius);
+      wetReflection = min(0.85, cornealGlint + cornealSheen);
+      float fiber = 0.5 + 0.23*sin(ang*83.0 + rad*56.0 + 1.8*sin(ang*11.0+rad*18.0))
+                        + 0.16*sin(ang*139.0 - rad*80.0 + sin(ang*23.0))
+                        + 0.08*sin(ang*53.0 + rad*31.0);
+      float sphere = 0.48 + 0.52*max(0.0, dot(globeNormal, normalize(vec3(-0.30,-0.36,1.0))));
+      float rim = 1.0 - 0.78 * smoothstep(0.84, 1.0, radius);
       float refGrain=dot(sampleRefTex(vec2(0.5+cos(ang)*rad,0.5+sin(ang)*rad)),vec3(0.30,0.59,0.11));
       float striae = pow(abs(sin(ang*37.0 + sin(rad*42.0)*2.0)), 5.0);
-      float collar = exp(-pow(abs(radius-0.39)/0.07,2.0));
+      float collarRadius = 0.39 + 0.025*sin(ang*13.0) + 0.012*sin(ang*27.0);
+      float collar = exp(-pow(abs(radius-collarRadius)/0.045,2.0));
       lum = (0.47 + 0.40*u_fill + (refGrain-0.4)*0.20
             + (fiber-0.5)*0.32*u_fibers + (striae-0.30)*0.13*u_fibers
             + collar*0.08) * sphere * rim;
       lum += 0.09*pow(max(0.0,dot(normalize(vec3(x1,y2,max(z2,0.001))),normalize(vec3(-0.25,0.36,1.0)))),24.0);
-      float ink=vectorSeal(q,u_iris_mode);
+      vec2 inkQ=q-u_pupil_wobble*(1.0-smoothstep(0.15,0.58,radius));
+      float ink=mix(vectorSeal(inkQ,u_previous_mode),vectorSeal(inkQ,u_iris_mode),u_form_mix);
       // The vector mask contains the pupil, tracks and symbols in one coordinate system.
       // Keep ink black even when the iris is illuminated.
       float breath = 0.92 + 0.08 * sin(u_time * 2.1 * u_breath);
       float excitation = (0.12 + 0.16 * u_iris_activity) * u_glow * breath;
       lum += excitation * (1.0 - smoothstep(0.55, 1.0, radius));
       lum *= 1.0-ink;
+      // Preserve the printed iris mask beneath the separate wet surface.
       lum = mix(lum, 1.0, wetReflection * 0.65);
       lum += 0.08 * (1.0-smoothstep(0.12,0.88,radius)) * (1.0-ink);
       toneMode = 1;
     }
     lum = min(1.0, lum * u_eye_brightness);
     float lidSh = smoothstep(0.0, 0.14, tiltY - upperY) * smoothstep(0.0, 0.06, lowerY - tiltY);
-    lum *= 0.26 + 0.74 * lidSh;
+    lum *= 0.18 + 0.82 * lidSh;
   } else {
-    // Outer legacy Xerox skin + crisp tangled lashes + unified closed-blink crease
-    bool inkBlack = false;
-    if (absTiltX < 1.48) {
-      float rimScale = 0.65 + 0.35 * arch;
-      if (abs(tiltY - upperY) < 0.042 * rimScale || abs(tiltY - lowerY) < 0.032 * rimScale) {
-        inkBlack = true;
-      } else if (tiltY <= upperY + 0.04 && tiltY > upperY - 0.38 * (0.35 + 0.65 * arch) && absTiltX < 1.42) {
-        if (lashU > 0.28 + (upperY - tiltY) * 1.95) inkBlack = true;
-      } else if (tiltY >= lowerY - 0.03 && tiltY < lowerY + 0.30 * (0.35 + 0.65 * arch) && absTiltX < 1.40) {
-        if (lashL > 0.38 + (tiltY - lowerY) * 2.25) inkBlack = true;
-      }
+    // Fine tapered lashes and a narrow inked lid margin.
+    bool inkBlack=false;
+    float lashMask=0.0;
+    if(absTiltX<1.46) {
+      float edgeFade=1.0-smoothstep(1.24,1.46,absTiltX);
+      float margin=min(abs(tiltY-upperY),abs(tiltY-lowerY));
+      lashMask=(1.0-smoothstep(0.009,0.025,margin))*edgeFade;
+      if(tiltY<upperY) lashMask=max(lashMask,lashStrands(tiltX,upperY-tiltY,0.0)*edgeFade);
+      if(tiltY>lowerY) lashMask=max(lashMask,lashStrands(tiltX,tiltY-lowerY,1.0)*edgeFade);
     }
     if (!inkBlack) {
-      float blinkPull = (0.72 - u_lid_open) * 0.20;
-      float nearEye = smoothstep(2.45, 1.35, abs(ax)) * smoothstep(1.85, 0.95, abs(ay));
-      float sLum = 0.0;
-      if (nearEye > 0.01) {
-        float midLid = (upperY + lowerY) * 0.5;
-        float pullSign = tanh((tiltY - midLid) * 8.0);
-        float vShift = blinkPull * pullSign * pullMask;
-        vec3 sCol = sampleRefTex(vec2(clamp(0.50 + ax * 0.30, 0.02, 0.98), clamp(0.50 + ay * 0.40 + vShift, 0.02, 0.98)));
-        float refSkin = 0.35 * sCol.r + 0.50 * sCol.g + 0.35 * skinN;
-        float outerSkin = skinN * 0.54;
-        sLum = min(1.0, (refSkin * nearEye + outerSkin * (1.0 - nearEye)) * vig);
-      } else {
-        sLum = min(1.0, skinN * 0.52 * vig);
+      // Skin is anchored to the orbit. Only the mobile lid and nearby folds
+      // follow gaze and blink, with displacement fading into the face.
+      vec2 p=vec2(tiltX,tiltY);
+      float upperD=tiltY-upperY;
+      float lowerD=tiltY-lowerY;
+      float lidFall=(1.0-smoothstep(0.10,0.82,min(abs(upperD),abs(lowerD))))
+                   * (1.0-smoothstep(0.92,1.58,absTiltX));
+      float upperWeight=1.0-smoothstep(-0.02,0.02,tiltY-(upperY+lowerY)*0.5);
+      float sidePull=u_yaw*0.085*lidFall;
+      float blinkPull=(0.53-u_lid_open)*0.20*lidFall;
+      vec2 skinP=p-vec2(sidePull*(0.55+0.45*absTiltX),
+                   gazeLidShift*0.19*lidFall + mix(-blinkPull,blinkPull,upperWeight));
+      float z=0.0;
+      vec2 slope=vec2(0.0);
+      // Brow ridge, infraorbital cheek, nasal bridge and temple.
+      faceBulge(skinP,vec2(-0.12,-0.87),vec2(1.13,0.31),0.29,z,slope);
+      faceBulge(skinP,vec2(0.12,0.86),vec2(1.25,0.42),0.22,z,slope);
+      faceBulge(p,vec2(-1.48,0.04),vec2(0.39,1.12),0.35,z,slope);
+      faceBulge(p,vec2(1.50,0.08),vec2(0.52,0.87),0.13,z,slope);
+      faceBulge(skinP,vec2(0.0,-0.35),vec2(1.03,0.27),0.12,z,slope);
+      faceBulge(skinP,vec2(0.0,0.39),vec2(1.04,0.25),0.09,z,slope);
+      float archFade=1.0-smoothstep(1.02,1.47,absTiltX);
+      float creaseU=tiltY-upperY+0.17*(0.35+0.65*arch);
+      float creaseL=tiltY-lowerY-0.15*(0.35+0.65*arch);
+      float foldU=exp(-pow(abs(creaseU)/0.033,2.0))*archFade;
+      float foldL=exp(-pow(abs(creaseL)/0.044,2.0))*archFade;
+      // Small raised edges beside the folds catch the same key light.
+      slope.y += archFade*(0.30*exp(-pow(abs(creaseU-0.039)/0.043,2.0))
+                         -0.22*exp(-pow(abs(creaseL+0.046)/0.054,2.0)));
+      vec3 normal=normalize(vec3(-slope.x,-slope.y,1.0));
+      float key=max(0.0,dot(normal,normalize(vec3(-0.48,-0.58,0.78))));
+      float bounce=max(0.0,dot(normal,normalize(vec3(0.64,0.25,0.72))));
+      float relief=(0.10+0.72*key+0.09*bounce);
+      float broad=tissueNoise(skinP*vec2(9.0,12.0));
+      float pores=tissueNoise(skinP*vec2(54.0,65.0));
+      float fine=tissueNoise(skinP*vec2(113.0,128.0));
+      float grain=0.70+0.19*broad+0.12*pores+0.06*fine;
+      // Faint ink-dark scratches and spotting suggest weathered skin.
+      float marks=0.0;
+      for(int j=0;j<3;j++){
+        float k=float(j);
+        float line=skinP.x-(-0.95+k*0.78+0.24*(skinP.y-0.7)
+                    +0.022*sin(skinP.y*19.0+k*3.0));
+        float lengthMask=exp(-pow(abs(skinP.y-(0.83+k*0.07))/(0.26+0.06*k),4.0));
+        marks+=exp(-pow(abs(line)/(0.009+0.005*k),2.0))*lengthMask;
       }
-
-      if (sLum > 0.63) {
-        toneMode = 0;
-        lum = 0.86 * vig;
-      } else if (sLum > 0.27) {
-        toneMode = 1;
-        lum = clamp(sLum * 0.76 * (1.0 + 0.16 * u_threat), 0.16, 0.62);
-      }
+      float stipple=smoothstep(0.78,0.94,pores)*smoothstep(0.50,0.82,broad);
+      float socket=exp(-pow(abs(tiltX)/1.30,4.0))
+                 * exp(-pow(abs(tiltY)/0.68,4.0));
+      float shade=(1.0-0.55*foldU-0.44*foldL)*(1.0-0.26*socket);
+      float faceLum=relief*grain*shade*(1.0-0.72*min(1.0,marks))*(1.0-0.62*stipple);
+      // Keep the existing ink reference as a fine surface accent.
+      vec3 refSkin=sampleRefTex(vec2(clamp(0.50+skinP.x*0.27,0.02,0.98),
+                                      clamp(0.50+skinP.y*0.36,0.02,0.98)));
+      float refValue=dot(refSkin,vec3(0.30,0.59,0.11));
+      faceLum*=0.88+0.13*refValue;
+      float local=1.0-smoothstep(1.12,2.22,length(vec2(tiltX*0.77,tiltY)));
+      float distant=skinN*0.34;
+      // Retain the original etched ink texture over the new surface relief.
+      float etch=0.35*refSkin.r+0.50*refSkin.g+0.35*skinN;
+      float etchedLum=mix(0.10,0.57,smoothstep(0.24,0.62,etch));
+      etchedLum+=0.18*smoothstep(0.60,0.75,etch);
+      float sculpt=clamp(faceLum/0.43,0.30,1.35);
+      float inkFace=mix(faceLum*0.76,etchedLum*sculpt,0.68);
+      lum=mix(distant,inkFace,local)*vig*(1.0-0.94*lashMask);
+      toneMode=0;
     }
   }
 
@@ -463,20 +559,29 @@ void main() {
     return;
   }
 
-  float k=clamp(0.12+lum*0.90,0.0,1.0);
+  float k=clamp(0.20+lum*1.02,0.0,1.0);
   vec3 glyphCol=vec3(k);
+  if(ocularSurface > 0.5) {
+    glyphCol = mix(vec3(k),vec3(0.90,0.93,0.98),wetReflection);
+  }
   if(ocularTint > 0.5) {
     glyphCol=clamp(u_accent*k*1.16,0.0,1.0);
     glyphCol=mix(glyphCol,vec3(0.91,0.93,1.0),wetReflection);
   }
   glyphCol=pow(glyphCol,vec3(1.0/max(0.55,u_contrast)));
   float gAlpha = sampleRampGlyph(chIdx, rowIdx, cellUV);
+  if(!insideLids) {
+    float defocus=smoothstep(1.05,2.50,length(vec2(tiltX*0.78,tiltY)));
+    gAlpha=mix(gAlpha,0.32,defocus*0.38);
+  }
+  // Retain a light ink underlayer so fine glyphs remain legible at 2K and 4K.
+  gAlpha=mix(ocularTint>0.5 ? 0.24 : (ocularSurface>0.5 ? 0.13 : 0.055),1.0,gAlpha);
   fragColor = vec4(mix(bgCol, glyphCol, gAlpha), ocularTint > 0.5 ? gAlpha : 0.0);
 }`;
 
 
-  const keys={eyemode:'mode',palette:'palette',inkcolor:'color',brightness:'brightness',fill:'fill',fibers:'fibers',symbol:'symbol',rings:'rings',contrast:'contrast',detail:'detail',size:'size',gaze:'gaze',spin:'spin',click:'click',autoblink:'blink',blinkrate:'blinkRate',softink:'softInk',ambient:'ambient',glow:'glow',breath:'breath',glowstyle:'glowStyle',sclera:'sclera',idledelay:'idleDelay',idlerange:'idleRange',idlefrequency:'idleFrequency',spasmgap:'spasmGap',spasmvariation:'spasmVariation',musicglow:'musicGlow'};
-  const ranges={"brightness":[0.62,1.7],"fill":[0.5,1.5],"fibers":[0,4],"symbol":[0.65,1.35],"rings":[0.7,1.5],"spin":[0,4],"click":[0,3],"size":[0.45,1.55],"gaze":[0,2],"blinkRate":[2,14],"detail":[200,1000],"contrast":[0.4,1.2],"glow":[0,2.9],"breath":[0,4],"idleDelay":[2,10],"idleRange":[0,1.3],"idleFrequency":[0,2],"spasmGap":[0.5,12],"spasmVariation":[0,1],"musicGlow":[0,1.4],"mode":[0,25],"glowStyle":[0,3],"sclera":[0,3]};
+  const keys={eyemode:'mode',palette:'palette',inkcolor:'color',brightness:'brightness',fill:'fill',fibers:'fibers',symbol:'symbol',rings:'rings',contrast:'contrast',detail:'detail',size:'size',gaze:'gaze',spin:'spin',click:'click',autoblink:'blink',blinkrate:'blinkRate',softink:'softInk',ambient:'ambient',glow:'glow',breath:'breath',glowstyle:'glowStyle',sclera:'sclera',idledelay:'idleDelay',idlerange:'idleRange',idlefrequency:'idleFrequency',spasmgap:'spasmGap',spasmvariation:'spasmVariation',musicglow:'musicGlow',lidopen:'lidOpen',pupilwobble:'pupilWobble',idlevertical:'idleVertical',blinkswitch:'blinkSwitch',switchduration:'switchDuration'};
+  const ranges={"brightness":[0.62,1.7],"fill":[0.5,1.5],"fibers":[0,4],"symbol":[0.65,1.35],"rings":[0.7,1.5],"spin":[0,4],"click":[0,3],"size":[0.45,1.55],"gaze":[0,2],"blinkRate":[2,14],"detail":[200,1000],"contrast":[0.4,1.2],"glow":[0,2.9],"breath":[0,4],"idleDelay":[2,10],"idleRange":[0,1.3],"idleFrequency":[0,2],"spasmGap":[0.5,12],"spasmVariation":[0,1],"musicGlow":[0,1.4],"lidOpen":[0.40,0.72],"pupilWobble":[0,1.5],"idleVertical":[0,0.4],"switchDuration":[0.6,2.5],"mode":[0,25],"glowStyle":[0,3],"sclera":[0,3]};
   window.wallpaperPropertyListener={applyUserProperties(props){
     for(const [name,key] of Object.entries(keys)){
       if(!props[name] || props[name].value===undefined) continue;
@@ -659,15 +764,17 @@ void main(){
   function U(n){if(!(n in uniforms))uniforms[n]=gl.getUniformLocation(prog,n);return uniforms[n];}
   function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(320,Math.floor(innerWidth*d));canvas.height=Math.max(240,Math.floor(innerHeight*d));}
   addEventListener('resize',resize);resize();
-  let mx=0,my=0,yaw=0,pitch=0,vy=0,vp=0,pupil=1,spin=0,pulse=0,blink=-1;
-  let last=performance.now()/1000,lastMove=last,nextBlink=last+cfg.blinkRate;
-  let tracked=false, burstLeft=0, burstUntil=0, nextBurst=0, idleX=0, idleY=0;
+  let mx=0,my=0,yaw=0,pitch=0,pupil=1,spin=0,pulse=0,blink=-1;
+  let last=performance.now()/1000,lastMove=last,nextBlink=last+cfg.blinkRate,previousBlinkRate=cfg.blinkRate,previousBlinkEnabled=cfg.blink;
+  let tracked=false,idleX=0,idleY=0,nextBurst=0,burstLeft=0,burstAt=0,idleSide=1;
+  const gazeMotion={x:0,y:0,fromX:0,fromY:0,toX:0,toY:0,start:-Infinity,duration:0,
+    wobbleAt:-Infinity,wobbleX:0,wobbleY:0,active:false};
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   function pointer(x,y){
-    mx=Math.max(-1,Math.min(1,x/innerWidth*2-1));
-    my=Math.max(-1,Math.min(1,y/innerHeight*2-1));
-    lastMove=performance.now()/1000;tracked=true;burstLeft=0;nextBurst=0;
+    mx=clamp(x/innerWidth*2-1,-1,1);my=clamp(y/innerHeight*2-1,-1,1);
+    lastMove=performance.now()/1000;tracked=true;burstLeft=0;nextBurst=0;idleX=idleY=0;
   }
-  function releaseGaze(){tracked=false;mx=my=0;burstLeft=0;idleX=idleY=0;}
+  function releaseGaze(){tracked=false;mx=my=0;burstLeft=0;nextBurst=0;idleX=idleY=0;}
   addEventListener('mousemove',e=>pointer(e.clientX,e.clientY));
   addEventListener('mouseenter',e=>pointer(e.clientX,e.clientY));
   addEventListener('mouseout',e=>{if(!e.relatedTarget)releaseGaze();});
@@ -678,38 +785,92 @@ void main(){
   addEventListener('touchcancel',releaseGaze,{passive:true});
   function idleSaccades(t){
     if(!cfg.ambient || cfg.idleFrequency<=0 || t-lastMove<cfg.idleDelay){
-      burstLeft=0;idleX=idleY=0;nextBurst=0;return false;
+      burstLeft=0;idleX=idleY=0;nextBurst=0;return;
     }
     if(!nextBurst)nextBurst=t+Math.random()*1.5;
-    if(burstLeft===0 && t>=nextBurst){burstLeft=3+Math.floor(Math.random()*4);burstUntil=t;}
-    if(burstLeft>0 && t>=burstUntil){
-      const angle=Math.random()*Math.PI*2;
-      idleX=Math.cos(angle)*cfg.idleRange*(.55+Math.random()*.45);
-      idleY=Math.sin(angle)*cfg.idleRange*(.55+Math.random()*.45);
-      burstLeft--;burstUntil=t+.09+Math.random()*.10;
-      if(burstLeft===0){nextBurst=burstUntil+cfg.spasmGap*(1+cfg.spasmVariation*(Math.random()*2-1))/cfg.idleFrequency;}
+    if(!burstLeft && t>=nextBurst){burstLeft=2+Math.floor(Math.random()*3);burstAt=t;}
+    if(burstLeft && t>=burstAt){
+      idleSide*=-1;
+      idleX=idleSide*cfg.idleRange*(0.50+Math.random()*0.50);
+      idleY=(Math.random()*2-1)*cfg.idleVertical*cfg.idleRange;
+      burstLeft--;burstAt=t+0.18+Math.random()*0.22;
+      if(!burstLeft)nextBurst=burstAt+cfg.spasmGap*(1+cfg.spasmVariation*(Math.random()*2-1))/cfg.idleFrequency;
+    } else if(!burstLeft && t>=burstAt){idleX=idleY=0;}
+  }
+  function moveGaze(tx,ty,t,dt){
+    const g=gazeMotion;
+    // Evaluate the current movement before planning a new one.
+    if(g.active){
+      const u=clamp((t-g.start)/g.duration,0,1);
+      const e=u*u*u*(10+u*(-15+6*u));
+      g.x=g.fromX+(g.toX-g.fromX)*e;g.y=g.fromY+(g.toY-g.fromY)*e;
+      if(u>=1){
+        g.active=false;g.wobbleAt=t;g.wobbleX=g.toX-g.fromX;g.wobbleY=g.toY-g.fromY;
+      }
     }
-    if(burstLeft===0 && t>=burstUntil){idleX=idleY=0;}
-    return burstLeft>0 || t<burstUntil;
+    const distance=Math.hypot(tx-g.x,ty-g.y);
+    if(distance>0.045 && (!g.active || (t-g.start>0.04 && Math.hypot(tx-g.toX,ty-g.toY)>0.09))){
+      g.fromX=g.x;g.fromY=g.y;g.toX=tx;g.toY=ty;g.start=t;
+      g.duration=clamp(0.045+0.065*Math.sqrt(distance/0.65),0.045,0.14);
+      g.active=true;g.wobbleAt=-Infinity;
+    } else if(!g.active){
+      const a=1-Math.exp(-dt*14);
+      g.x+=(tx-g.x)*a;g.y+=(ty-g.y)*a;
+    }
+    const age=t-g.wobbleAt;
+    const ring=age>=0 && age<0.24 ? Math.sin(age*Math.PI*2*13)*Math.exp(-age*24)*cfg.pupilWobble*0.075 : 0;
+    const length=Math.max(0.15,Math.hypot(g.wobbleX,g.wobbleY));
+    return [ring*g.wobbleX/length,ring*g.wobbleY/length];
   }
   function activate(){pulse=cfg.click;}
   addEventListener('mousedown',activate);addEventListener('touchstart',activate,{passive:true});
   const palettes=[[0.86,0.08,0.12],[0.86,0.08,0.12],[0.86,0.08,0.12],[0.86,0.08,0.12],[0.86,0.08,0.12],[0.86,0.08,0.12],[0.86,0.08,0.12],[0.86,0.08,0.12],[0.67,0.43,0.91],[0.76,0.70,0.88],[0.65,0.42,0.88],[0.90,0.10,0.17],[0.94,0.66,0.12],[0.95,0.63,0.10]];
+  // The chosen form stays the starting point. Blink changes are temporary
+  // runtime state, so the host's property panel remains under user control.
+  const formOrder=[1,2,3,5,4,6,7,14,8,10,11,15,9,16,17,18,19,20,21,22,23,24,25];
+  let configuredMode=cfg.mode, activeMode=cfg.mode, previousMode=cfg.mode;
+  let switchStart=-Infinity, switchLength=1.15, switchMix=1, switchedThisBlink=false;
+  function resetForm(){
+    configuredMode=activeMode=previousMode=cfg.mode;
+    switchStart=-Infinity;switchMix=1;switchedThisBlink=false;
+  }
+  function beginFormSwitch(t){
+    if(cfg.blinkSwitch==='off' || switchMix<1 || formOrder.length<2)return;
+    const i=formOrder.indexOf(activeMode);
+    const random=cfg.blinkSwitch==='random' || (cfg.blinkSwitch==='mixed' && Math.random()<0.5);
+    let next;
+    if(random){
+      const pool=formOrder.filter(m=>m!==activeMode);
+      next=pool[Math.floor(Math.random()*pool.length)];
+    } else next=formOrder[(i+1+formOrder.length)%formOrder.length];
+    previousMode=activeMode;activeMode=next;
+    switchStart=t;switchLength=cfg.switchDuration;switchMix=0;
+  }
+  function updateFormSwitch(t){
+    if(cfg.mode!==configuredMode){resetForm();return;}
+    const progress=Math.max(0,Math.min(1,(t-switchStart)/switchLength));
+    switchMix=progress*progress*(3-2*progress);
+    if(progress>=1)previousMode=activeMode;
+  }
   function frame(ms){
     const t=ms/1000,dt=Math.min(.05,Math.max(.001,t-last));last=t;
-    // A stationary or occluded desktop pointer eventually releases the gaze.
     if(tracked && t-lastMove>1.25)releaseGaze();
     updateMusic(t,dt);
-    const saccading=!tracked && idleSaccades(t);
-    const x=tracked?mx:Math.max(-1,Math.min(1,(saccading?idleX:0))),y=tracked?my:Math.max(-1,Math.min(1,(saccading?idleY:0)));
-    const dy=Math.max(-.62,Math.min(.62,x*.56*cfg.gaze));
-    const dp=Math.max(-.46,Math.min(.46,y*.44*cfg.gaze));
-    const stiff=saccading?520:(cfg.softInk?38:72),damp=saccading?32:(cfg.softInk?13:15);
-    vy+=((dy-yaw)*stiff-vy*damp)*dt;vp+=((dp-pitch)*stiff-vp*damp)*dt;yaw+=vy*dt;pitch+=vp*dt;
+    if(!tracked)idleSaccades(t);
+    const x=tracked?mx:idleX,y=tracked?my:idleY;
+    const dy=clamp(x*0.56*cfg.gaze,-0.62,0.62),dp=clamp(y*0.44*cfg.gaze,-0.46,0.46);
+    const wobble=moveGaze(dy,dp,t,dt);
+    yaw=gazeMotion.x;pitch=gazeMotion.y;
     const near=reviewMode>0 || !tracked?0:Math.max(0,1-Math.hypot(x,y)/.85);
     pupil+=(1.12-.46*near-.25*pulse-pupil)*Math.min(1,dt*10);
-    if(cfg.blink&&t>nextBlink&&blink<0){blink=0;nextBlink=t+cfg.blinkRate;}
+    if(cfg.blinkRate!==previousBlinkRate || cfg.blink!==previousBlinkEnabled){
+      previousBlinkRate=cfg.blinkRate;previousBlinkEnabled=cfg.blink;nextBlink=t+cfg.blinkRate;
+      if(!cfg.blink)blink=-1;
+    }
+    if(cfg.blink&&t>nextBlink&&blink<0){blink=0;switchedThisBlink=false;nextBlink=t+cfg.blinkRate;}
     let shut=0;if(blink>=0){blink+=dt;const b=blink/.45;if(b>=1)blink=-1;else if(b<.34)shut=Math.sin(b/.34*Math.PI/2);else if(b<.44)shut=1;else shut=Math.sin((1-(b-.44)/.56)*Math.PI/2);}
+    updateFormSwitch(t);
+    if(blink>=0 && shut>=0.97 && !switchedThisBlink){beginFormSwitch(t);switchedThisBlink=true;}
     spin=(spin+dt*cfg.spin*(.18+4*pulse))%(Math.PI*2);pulse=Math.max(0,pulse-dt*2.2);
     const reactiveGlow=Math.max(0,cfg.glow*(1+cfg.musicGlow*(audioGlow*1.8-Math.min(audioGlow*2,1)*0.18)));
     const style=Math.round(cfg.glowStyle);
@@ -720,9 +881,14 @@ void main(){
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texRef);gl.uniform1i(U('u_ref_tex'),1);
     gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,sealTexture);gl.uniform1i(U('u_seal_tex'),2);
     gl.uniform2f(U('u_res'),canvas.width,canvas.height);
-    const values={u_time:t,u_glow:reactiveGlow,u_glow_style:cfg.glowStyle,u_sclera:cfg.sclera,u_breath:cfg.breath,u_ref_loaded:refLoaded,u_antiflicker:cfg.softInk?1:0,u_ascii_detail:cfg.detail,u_eye_size:cfg.size,u_yaw:yaw,u_pitch:pitch,u_pupil_scale:pupil,u_lid_open:Math.max(0,(.72-.06*near)*(1-shut)),u_threat:near*.85,u_glitch_pulse:cfg.softInk?0:pulse*.6,u_iris_mode:cfg.mode,u_iris_spin:spin,u_iris_activity:pulse,u_eye_brightness:cfg.brightness,u_fill:cfg.fill,u_fibers:cfg.fibers,u_symbol:cfg.symbol,u_rings:cfg.rings,u_contrast:cfg.contrast};
+    gl.uniform2f(U('u_pupil_wobble'),wobble[0],wobble[1]);
+    const values={u_time:t,u_glow:reactiveGlow,u_glow_style:cfg.glowStyle,u_sclera:cfg.sclera,u_breath:cfg.breath,u_ref_loaded:refLoaded,u_antiflicker:cfg.softInk?1:0,u_ascii_detail:cfg.detail,u_eye_size:cfg.size,u_yaw:yaw,u_pitch:pitch,u_pupil_scale:pupil,u_lid_open:Math.max(0,(cfg.lidOpen-.035*near)*(1-shut)),u_threat:near*.85,u_glitch_pulse:cfg.softInk?0:pulse*.6,u_iris_mode:activeMode,u_previous_mode:previousMode,u_form_mix:switchMix,u_iris_spin:spin+Math.PI*2*switchMix,u_iris_activity:pulse,u_eye_brightness:cfg.brightness,u_fill:cfg.fill,u_fibers:cfg.fibers,u_symbol:cfg.symbol,u_rings:cfg.rings,u_contrast:cfg.contrast};
     for(const [n,v] of Object.entries(values))gl.uniform1f(U(n),v);
-    gl.uniform3fv(U('u_accent'),cfg.palette==='anime'?(cfg.mode>=9&&cfg.mode!==10&&cfg.mode!==11?[0.90,0.08,0.12]:(palettes[Math.round(cfg.mode)]||[0.86,0.08,0.12])):cfg.palette==='custom'?cfg.color:[1,1,1]);
+    function accentFor(mode){
+      return cfg.palette==='anime'?(mode>=9&&mode!==10&&mode!==11?[0.90,0.08,0.12]:(palettes[Math.round(mode)]||[0.86,0.08,0.12])):cfg.palette==='custom'?cfg.color:[1,1,1];
+    }
+    const fromColor=accentFor(previousMode),toColor=accentFor(activeMode);
+    gl.uniform3fv(U('u_accent'),fromColor.map((v,i)=>v+(toColor[i]-v)*switchMix));
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     if(style>0 && reactiveGlow>0)finishBloom(style,reactiveGlow);
     requestAnimationFrame(frame);
