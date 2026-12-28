@@ -1,0 +1,44 @@
+[
+  {
+    "id": 9,
+    "name": "Fugaku Mangekyō",
+    "color": "#ed3045",
+    "note": "Anime design interpretation of three curved arms.",
+    "source": "https://www.animeexplained.com/lists/naruto-every-mangekyo-sharingan-ranked/"
+  },
+  {
+    "id": 10,
+    "name": "Madara Eternal",
+    "color": "#ed3045",
+    "note": "Eternal Mangekyō pattern.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMangekyou_Sharingan_Madara_%28Eternal%29.svg"
+  },
+  {
+    "id": 11,
+    "name": "Sasuke Eternal",
+    "color": "#ed3045",
+    "note": "Eternal Mangekyō pattern.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMangekyou_Sharingan_Sasuke_%28Eternal%29.svg"
+  },
+  {
+    "id": 12,
+    "name": "Naori reference",
+    "color": "#ed3045",
+    "note": "Community reference design; visual identity unverified.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMangekyou_Sharingan_Naori.svg"
+  },
+  {
+    "id": 13,
+    "name": "Nanashi reference",
+    "color": "#ed3045",
+    "note": "Game-related reference design.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMangekyou_Sharingan_Nanashi.svg"
+  },
+  {
+    "id": 14,
+    "name": "Rai reference",
+    "color": "#ed3045",
+    "note": "Community reference design; visual identity unverified.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMangekyou_Sharingan_Rai.svg"
+  }
+]

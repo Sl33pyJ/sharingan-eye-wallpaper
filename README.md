@@ -6,7 +6,7 @@
 
 ![Crimson Sharingan Eye wallpaper render](assets/cover.jpg)
 
-[Download wallpaper](downloads/sharingan-eye-wallpaper.zip) · [Eye renders](#eye-render-gallery) · [Settings](#wallpaper-settings) · [Ko-fi](https://ko-fi.com/sl33pyt0ast)
+[Download Sharingan](downloads/sharingan-eye-wallpaper.zip) · [Download Dōjutsu](downloads/dojutsu-other-forms.zip) · [Eye renders](#eye-render-gallery) · [Settings](#wallpaper-settings) · [Ko-fi](https://ko-fi.com/sl33pyt0ast)
 
 </div>
 
@@ -48,9 +48,9 @@ Each image is a render of the web wallpaper. The cover is the supplied crimson r
 | --- | --- |
 | ![Indra Mangekyō](assets/renders/eyemode-17.jpg) | ![Baru Mangekyō](assets/renders/eyemode-18.jpg) |
 
-| Naka Mangekyō |  |
+| Naka Mangekyō | Fugaku Mangekyō |
 | --- | --- |
-| ![Naka Mangekyō](assets/renders/eyemode-19.jpg) |  |
+| ![Naka Mangekyō](assets/renders/eyemode-19.jpg) | ![Fugaku Mangekyō](assets/renders/eyemode-20.jpg) |
 
 ### Bloom styles
 
@@ -82,14 +82,53 @@ Each image is a render of the web wallpaper. The cover is the supplied crimson r
 | --- | --- |
 | ![Custom ink](assets/renders/palette-custom.jpg) |  |
 
+
+| Madara · Eternal Mangekyō | Sasuke · Eternal Mangekyō |
+| --- | --- |
+| ![Madara · Eternal Mangekyō](assets/renders/eyemode-21.jpg) | ![Sasuke · Eternal Mangekyō](assets/renders/eyemode-22.jpg) |
+
+| Naori · reference | Nanashi · reference |
+| --- | --- |
+| ![Naori · reference](assets/renders/eyemode-23.jpg) | ![Nanashi · reference](assets/renders/eyemode-24.jpg) |
+
+| Rai · reference |  |
+| --- | --- |
+| ![Rai · reference](assets/renders/eyemode-25.jpg) |  |
+
+## Dōjutsu Eye — Other Forms
+
+A separate wallpaper with its own properties. Ranmaru and Shion are interpretive studies.
+
+[Download Dōjutsu](downloads/dojutsu-other-forms.zip) · [Project files](other-forms/)
+
+| Byakugan | Jōgan |
+| --- | --- |
+| ![Byakugan](assets/other-forms/eyemode-20.jpg) | ![Jōgan](assets/other-forms/eyemode-21.jpg) |
+
+| Tenseigan | Kokugan |
+| --- | --- |
+| ![Tenseigan](assets/other-forms/eyemode-22.jpg) | ![Kokugan](assets/other-forms/eyemode-23.jpg) |
+
+| Senrigan | Ketsuryūgan |
+| --- | --- |
+| ![Senrigan](assets/other-forms/eyemode-24.jpg) | ![Ketsuryūgan](assets/other-forms/eyemode-25.jpg) |
+
+| Ranmaru · red glow study | Shion · vision study |
+| --- | --- |
+| ![Ranmaru · red glow study](assets/other-forms/eyemode-26.jpg) | ![Shion · vision study](assets/other-forms/eyemode-27.jpg) |
+
 ## Wallpaper settings
 
-Defaults are stored in [project.json](wallpaper/project.json). Adjust them in the wallpaper host’s properties panel.
+Both wallpapers retain music-reactive glow. Music-driven gaze movement has been removed. Mouse tracking, click animation, blinking and idle glances remain adjustable.
+
+### Sharingan & Rinnegan
+
+[Project configuration](wallpaper/project.json)
 
 | Setting | Default | Range or choices |
 | --- | --- | --- |
+| 01 · Eye form | Sasuke Rinnegan | Sharingan · One tomoe, Sharingan · Two tomoe, Sharingan · Three tomoe, Itachi Mangekyō, Madara Mangekyō, Kakashi / Obito · Kamui, Sasuke Mangekyō, Shin Sharingan, Rinnegan, Sasuke Rinnegan, Rinne Sharingan, Shisui Mangekyō, Sarada Sharingan, Izuna Mangekyō, Indra Mangekyō, Baru Mangekyō, Naka Mangekyō, Fugaku Mangekyō, Madara · Eternal Mangekyō, Sasuke · Eternal Mangekyō, Naori · reference, Nanashi · reference, Rai · reference |
 | Scheme color | 1 1 1 | RGB |
-| 01 · Eye form | Sasuke Rinnegan | Sharingan · One tomoe, Sharingan · Two tomoe, Sharingan · Three tomoe, Itachi Mangekyō, Madara Mangekyō, Kakashi / Obito · Kamui, Sasuke Mangekyō, Shin Sharingan, Rinnegan, Sasuke Rinnegan, Rinne Sharingan, Shisui Mangekyō, Sarada Sharingan, Izuna Mangekyō, Indra Mangekyō, Baru Mangekyō, Naka Mangekyō |
 | 02 · Ink palette | Anime palette | Manga white, Anime palette, Custom ink |
 | Custom ink color | 1 1 1 | RGB |
 | Eye illumination | 1.16 | 0.62–1.7 |
@@ -116,26 +155,52 @@ Defaults are stored in [project.json](wallpaper/project.json). Adjust them in th
 | Idle saccade frequency | 1 | 0–2 |
 | Spasm · Mean interval (seconds) | 6 | 0.5–12 |
 | Spasm · Random interval variation | 0.65 | 0–1 |
-| Experimental · Music glow response | 0.7 | 0–1.4 |
-| Experimental · Music movement | 0.55 | 0–1.1 |
+| Music glow response | 0.7 | 0–1.4 |
 
+### Other Forms
+
+[Project configuration](other-forms/project.json)
+
+| Setting | Default | Range or choices |
+| --- | --- | --- |
+| 01 · Eye form | Byakugan | Byakugan, Jōgan, Tenseigan, Kokugan, Senrigan, Ketsuryūgan, Ranmaru · red glow study, Shion · vision study |
+| Scheme color | 1 1 1 | RGB |
+| 02 · Ink palette | Anime palette | Manga white, Anime palette, Custom ink |
+| Custom ink color | 1 1 1 | RGB |
+| Eye illumination | 1.6 | 0.62–1.7 |
+| Iris fill | 1 | 0.5–1.5 |
+| Iris fibers | 2 | 0–4 |
+| Tomoe size | 1 | 0.65–1.35 |
+| Ring definition | 1.1 | 0.7–1.5 |
+| Iris rotation speed | 2 | 0–4 |
+| Click · Iris animation strength | 1.5 | 0–3 |
+| Eye scale | 0.72 | 0.45–1.55 |
+| Gaze sensitivity | 1 | 0–2 |
+| Idle saccades | On | On / Off |
+| Automatic blinking | On | On / Off |
+| Automatic blink interval (seconds) | 8 | 2–14 |
+| ASCII resolution | 400 | 200–1000 |
+| Ink contrast | 0.8 | 0.4–1.2 |
+| Soft motion / no flicker | Off | On / Off |
+| Eye glow | 2.4 | 0–2.9 |
+| Glow pulse speed | 2 | 0–4 |
+| Eye bloom style | 05 · Deep halo | Off, 02 · Soft cornea, 03 · Electric glow, 05 · Deep halo |
+| Sclera appearance | Ash grey · All eyes | Edo dark · Rinne forms, Ash grey · All eyes, Black · All eyes, Natural sclera |
+| Idle delay (seconds) | 6 | 2–10 |
+| Idle saccade range | 0.65 | 0–1.3 |
+| Idle saccade frequency | 1 | 0–2 |
+| Spasm · Mean interval (seconds) | 6 | 0.5–12 |
+| Spasm · Random interval variation | 0.65 | 0–1 |
+| Music glow response | 0.7 | 0–1.4 |
 
 ## Install
 
-1. Download and extract [the wallpaper ZIP](downloads/sharingan-eye-wallpaper.zip).
-2. Keep the extracted files together. Open `index.html` in the Wallpaper Engine web wallpaper editor on Windows.
-3. Preview the properties. To publish, use **Workshop → Share Wallpaper on Workshop** in the editor.
+1. Download either ZIP above and extract it.
+2. Keep the project files together. Open the project in a compatible web wallpaper host or the Wallpaper Engine web editor.
+3. Enable audio response in the host for reactive glow.
 
 [Wallpaper Engine editor guide](https://docs.wallpaperengine.io/en/web/first/gettingstarted.html)
 
-Music response requires a host that supplies the wallpaper audio listener. Clicks animate the iris. Automatic blinking and idle glances are independently adjustable.
-
-## Files
-
-- `wallpaper/` — Web wallpaper, properties and source vectors.
-- `assets/renders/` — Rendered previews.
-- `downloads/` — Extractable wallpaper package.
-
 ## Credits
 
-Independent fan project. Naruto names and designs belong to their respective rights holders. See [CREDITS.md](CREDITS.md) for vector attribution and license terms.
+Independent fan project. Naruto names and designs belong to their respective rights holders. See [Sharingan credits](CREDITS.md) and [Dōjutsu credits](other-forms/CREDITS.md).

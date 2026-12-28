@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "Interactive manga ink eye wallpaper with customizable eye forms, bloom, gaze and music response.",
+  "description": "Animated manga ink Sharingan and Rinnegan eye forms.",
   "file": "index.html",
   "general": {
     "properties": {
@@ -78,6 +78,30 @@
           {
             "label": "Naka Mangekyō",
             "value": "19"
+          },
+          {
+            "label": "Fugaku Mangekyō",
+            "value": "20"
+          },
+          {
+            "label": "Madara · Eternal Mangekyō",
+            "value": "21"
+          },
+          {
+            "label": "Sasuke · Eternal Mangekyō",
+            "value": "22"
+          },
+          {
+            "label": "Naori · reference",
+            "value": "23"
+          },
+          {
+            "label": "Nanashi · reference",
+            "value": "24"
+          },
+          {
+            "label": "Rai · reference",
+            "value": "25"
           }
         ]
       },
@@ -417,23 +441,11 @@
       "musicglow": {
         "index": 27,
         "order": 127,
-        "text": "Experimental · Music glow response",
+        "text": "Music glow response",
         "type": "slider",
         "value": 0.7,
         "min": 0,
         "max": 1.4,
-        "step": 0.05,
-        "fraction": true,
-        "precision": 2
-      },
-      "musicmotion": {
-        "index": 28,
-        "order": 128,
-        "text": "Experimental · Music movement",
-        "type": "slider",
-        "value": 0.55,
-        "min": 0,
-        "max": 1.1,
         "step": 0.05,
         "fraction": true,
         "precision": 2
@@ -448,7 +460,7 @@
   "tags": [
     "Abstract"
   ],
-  "title": "Sharingan Eye — Interactive Dōjutsu",
+  "title": "Sharingan & Rinnegan Wallpaper",
   "type": "Web",
   "version": 5
 }

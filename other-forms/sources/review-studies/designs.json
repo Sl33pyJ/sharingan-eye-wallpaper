@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Byakugan",
+    "color": "#d6d1ed",
+    "note": "Pale, nearly featureless iris.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AByakugan.svg"
+  },
+  {
+    "id": 2,
+    "name": "Jōgan",
+    "color": "#78dfff",
+    "note": "Blue iris against a dark sclera.",
+    "source": "https://www.narutohq.com/dojutsu"
+  },
+  {
+    "id": 3,
+    "name": "Tenseigan",
+    "color": "#68e6ff",
+    "note": "Floral blue iris, stylized eight-petal interpretation.",
+    "source": "https://naruto-boutique.com/en/blogs/naruto-blog/tenseigan-the-reincarnation-eye"
+  },
+  {
+    "id": 4,
+    "name": "Kokugan",
+    "color": "#ffc85a",
+    "note": "Eight-spoke wheel; gold activation palette.",
+    "source": "https://naruto-wiki.com/wiki/kokugan/"
+  },
+  {
+    "id": 5,
+    "name": "Senrigan",
+    "color": "#5acbff",
+    "note": "Blue iris with a dark crescent and luminous pupil.",
+    "source": "https://narutowiki.org/characters/ada"
+  },
+  {
+    "id": 6,
+    "name": "Ketsuryūgan",
+    "color": "#f52c42",
+    "note": "Blood-red eye and narrow pupil highlight, interpretive.",
+    "source": "https://www.univision.com/entretenimiento/cultura-pop/los-5-ojos-mas-raros-y-poderosos-de-naruto-el-rinnegan-no-es-el-mas-impresionante"
+  },
+  {
+    "id": 7,
+    "name": "Ranmaru",
+    "color": "#e33e46",
+    "note": "Interpretive red sclera and radial iris detail.",
+    "source": "https://naruto-wiki.com/wiki/ranmarus-kekkei-genkai/"
+  },
+  {
+    "id": 8,
+    "name": "Shion",
+    "color": "#b894ff",
+    "note": "Interpretive concentric vision rings.",
+    "source": "https://www.univision.com/entretenimiento/cultura-pop/los-5-ojos-mas-raros-y-poderosos-de-naruto-el-rinnegan-no-es-el-mas-impresionante"
+  }
+]

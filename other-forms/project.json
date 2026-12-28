@@ -1,0 +1,406 @@
+{
+  "contentrating": "Everyone",
+  "description": "Dark manga ink eye studies for Byakugan, Jōgan, Tenseigan, Kokugan, Senrigan and more.",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "eyemode": {
+        "index": 0,
+        "order": 100,
+        "text": "01 · Eye form",
+        "type": "combo",
+        "value": "20",
+        "options": [
+          {
+            "label": "Byakugan",
+            "value": "20"
+          },
+          {
+            "label": "Jōgan",
+            "value": "21"
+          },
+          {
+            "label": "Tenseigan",
+            "value": "22"
+          },
+          {
+            "label": "Kokugan",
+            "value": "23"
+          },
+          {
+            "label": "Senrigan",
+            "value": "24"
+          },
+          {
+            "label": "Ketsuryūgan",
+            "value": "25"
+          },
+          {
+            "label": "Ranmaru · red glow study",
+            "value": "26"
+          },
+          {
+            "label": "Shion · vision study",
+            "value": "27"
+          }
+        ]
+      },
+      "palette": {
+        "index": 1,
+        "order": 101,
+        "text": "02 · Ink palette",
+        "type": "combo",
+        "value": "anime",
+        "options": [
+          {
+            "label": "Manga white",
+            "value": "mono"
+          },
+          {
+            "label": "Anime palette",
+            "value": "anime"
+          },
+          {
+            "label": "Custom ink",
+            "value": "custom"
+          }
+        ]
+      },
+      "inkcolor": {
+        "index": 2,
+        "order": 102,
+        "text": "Custom ink color",
+        "type": "color",
+        "value": "1 1 1"
+      },
+      "brightness": {
+        "index": 3,
+        "order": 103,
+        "text": "Eye illumination",
+        "type": "slider",
+        "value": 1.6,
+        "min": 0.62,
+        "max": 1.7,
+        "step": 0.02,
+        "fraction": true,
+        "precision": 2
+      },
+      "fill": {
+        "index": 4,
+        "order": 104,
+        "text": "Iris fill",
+        "type": "slider",
+        "value": 1,
+        "min": 0.5,
+        "max": 1.5,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "fibers": {
+        "index": 5,
+        "order": 105,
+        "text": "Iris fibers",
+        "type": "slider",
+        "value": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "symbol": {
+        "index": 6,
+        "order": 106,
+        "text": "Tomoe size",
+        "type": "slider",
+        "value": 1,
+        "min": 0.65,
+        "max": 1.35,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "rings": {
+        "index": 7,
+        "order": 107,
+        "text": "Ring definition",
+        "type": "slider",
+        "value": 1.1,
+        "min": 0.7,
+        "max": 1.5,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "spin": {
+        "index": 8,
+        "order": 108,
+        "text": "Iris rotation speed",
+        "type": "slider",
+        "value": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "click": {
+        "index": 9,
+        "order": 109,
+        "text": "Click · Iris animation strength",
+        "type": "slider",
+        "value": 1.5,
+        "min": 0,
+        "max": 3,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "size": {
+        "index": 10,
+        "order": 110,
+        "text": "Eye scale",
+        "type": "slider",
+        "value": 0.72,
+        "min": 0.45,
+        "max": 1.55,
+        "step": 0.01,
+        "fraction": true,
+        "precision": 2
+      },
+      "gaze": {
+        "index": 11,
+        "order": 111,
+        "text": "Gaze sensitivity",
+        "type": "slider",
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "ambient": {
+        "index": 12,
+        "order": 112,
+        "text": "Idle saccades",
+        "type": "bool",
+        "value": true
+      },
+      "autoblink": {
+        "index": 13,
+        "order": 113,
+        "text": "Automatic blinking",
+        "type": "bool",
+        "value": true
+      },
+      "blinkrate": {
+        "index": 14,
+        "order": 114,
+        "text": "Automatic blink interval (seconds)",
+        "type": "slider",
+        "value": 8,
+        "min": 2,
+        "max": 14,
+        "step": 0.5,
+        "fraction": true,
+        "precision": 1
+      },
+      "detail": {
+        "index": 15,
+        "order": 115,
+        "text": "ASCII resolution",
+        "type": "slider",
+        "value": 400,
+        "min": 200,
+        "max": 1000,
+        "step": 20,
+        "fraction": false,
+        "precision": 0
+      },
+      "contrast": {
+        "index": 16,
+        "order": 116,
+        "text": "Ink contrast",
+        "type": "slider",
+        "value": 0.8,
+        "min": 0.4,
+        "max": 1.2,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "softink": {
+        "index": 17,
+        "order": 117,
+        "text": "Soft motion / no flicker",
+        "type": "bool",
+        "value": false
+      },
+      "schemecolor": {
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "1 1 1",
+        "order": 0
+      },
+      "glow": {
+        "index": 18,
+        "order": 118,
+        "text": "Eye glow",
+        "type": "slider",
+        "value": 2.4,
+        "min": 0,
+        "max": 2.9,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "breath": {
+        "index": 19,
+        "order": 119,
+        "text": "Glow pulse speed",
+        "type": "slider",
+        "value": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "glowstyle": {
+        "index": 20,
+        "order": 120,
+        "text": "Eye bloom style",
+        "type": "combo",
+        "value": "3",
+        "options": [
+          {
+            "label": "Off",
+            "value": "0"
+          },
+          {
+            "label": "02 · Soft cornea",
+            "value": "1"
+          },
+          {
+            "label": "03 · Electric glow",
+            "value": "2"
+          },
+          {
+            "label": "05 · Deep halo",
+            "value": "3"
+          }
+        ]
+      },
+      "sclera": {
+        "index": 21,
+        "order": 121,
+        "text": "Sclera appearance",
+        "type": "combo",
+        "value": "1",
+        "options": [
+          {
+            "label": "Edo dark · Rinne forms",
+            "value": "0"
+          },
+          {
+            "label": "Ash grey · All eyes",
+            "value": "1"
+          },
+          {
+            "label": "Black · All eyes",
+            "value": "2"
+          },
+          {
+            "label": "Natural sclera",
+            "value": "3"
+          }
+        ]
+      },
+      "idledelay": {
+        "index": 22,
+        "order": 122,
+        "text": "Idle delay (seconds)",
+        "type": "slider",
+        "value": 6,
+        "min": 2,
+        "max": 10,
+        "step": 0.5,
+        "fraction": true,
+        "precision": 2
+      },
+      "idlerange": {
+        "index": 23,
+        "order": 123,
+        "text": "Idle saccade range",
+        "type": "slider",
+        "value": 0.65,
+        "min": 0,
+        "max": 1.3,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "idlefrequency": {
+        "index": 24,
+        "order": 124,
+        "text": "Idle saccade frequency",
+        "type": "slider",
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "spasmgap": {
+        "index": 25,
+        "order": 125,
+        "text": "Spasm · Mean interval (seconds)",
+        "type": "slider",
+        "value": 6,
+        "min": 0.5,
+        "max": 12,
+        "step": 0.5,
+        "fraction": true,
+        "precision": 2
+      },
+      "spasmvariation": {
+        "index": 26,
+        "order": 126,
+        "text": "Spasm · Random interval variation",
+        "type": "slider",
+        "value": 0.65,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      },
+      "musicglow": {
+        "index": 27,
+        "order": 127,
+        "text": "Music glow response",
+        "type": "slider",
+        "value": 0.7,
+        "min": 0,
+        "max": 1.4,
+        "step": 0.05,
+        "fraction": true,
+        "precision": 2
+      }
+    },
+    "supportsaudioprocessing": true
+  },
+  "preview": "preview.jpg",
+  "ratingsex": "none",
+  "ratingviolence": "none",
+  "supportsaudioprocessing": true,
+  "tags": [
+    "Abstract"
+  ],
+  "title": "Dōjutsu Eye — Other Forms",
+  "type": "Web",
+  "version": 5
+}

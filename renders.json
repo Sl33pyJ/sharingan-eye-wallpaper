@@ -138,5 +138,75 @@
     "group": "palette",
     "label": "Custom ink",
     "src": "assets/renders/palette-custom.jpg"
+  },
+  {
+    "group": "other-forms",
+    "label": "Byakugan",
+    "src": "assets/other-forms/eyemode-20.jpg"
+  },
+  {
+    "group": "other-forms",
+    "label": "Jōgan",
+    "src": "assets/other-forms/eyemode-21.jpg"
+  },
+  {
+    "group": "other-forms",
+    "label": "Tenseigan",
+    "src": "assets/other-forms/eyemode-22.jpg"
+  },
+  {
+    "group": "other-forms",
+    "label": "Kokugan",
+    "src": "assets/other-forms/eyemode-23.jpg"
+  },
+  {
+    "group": "other-forms",
+    "label": "Senrigan",
+    "src": "assets/other-forms/eyemode-24.jpg"
+  },
+  {
+    "group": "other-forms",
+    "label": "Ketsuryūgan",
+    "src": "assets/other-forms/eyemode-25.jpg"
+  },
+  {
+    "group": "other-forms",
+    "label": "Ranmaru · red glow study",
+    "src": "assets/other-forms/eyemode-26.jpg"
+  },
+  {
+    "group": "other-forms",
+    "label": "Shion · vision study",
+    "src": "assets/other-forms/eyemode-27.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Fugaku Mangekyō",
+    "src": "assets/renders/eyemode-20.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Madara · Eternal Mangekyō",
+    "src": "assets/renders/eyemode-21.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Sasuke · Eternal Mangekyō",
+    "src": "assets/renders/eyemode-22.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Naori · reference",
+    "src": "assets/renders/eyemode-23.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Nanashi · reference",
+    "src": "assets/renders/eyemode-24.jpg"
+  },
+  {
+    "group": "eyemode",
+    "label": "Rai · reference",
+    "src": "assets/renders/eyemode-25.jpg"
   }
 ]
