@@ -6,7 +6,7 @@
     "properties": {
       "eyemode": {
         "index": 0,
-        "order": 100,
+        "order": 101,
         "text": "01 · Eye form",
         "type": "combo",
         "value": "3",
@@ -139,7 +139,7 @@
       },
       "palette": {
         "index": 1,
-        "order": 101,
+        "order": 102,
         "text": "02 · Ink palette",
         "type": "combo",
         "value": "anime",
@@ -160,14 +160,14 @@
       },
       "inkcolor": {
         "index": 2,
-        "order": 102,
+        "order": 103,
         "text": "Custom ink color",
         "type": "color",
         "value": "1 1 1"
       },
       "brightness": {
         "index": 3,
-        "order": 103,
+        "order": 104,
         "text": "Eye illumination",
         "type": "slider",
         "value": 1.16,
@@ -179,7 +179,7 @@
       },
       "fill": {
         "index": 4,
-        "order": 104,
+        "order": 105,
         "text": "Iris fill",
         "type": "slider",
         "value": 1,
@@ -191,7 +191,7 @@
       },
       "fibers": {
         "index": 5,
-        "order": 105,
+        "order": 106,
         "text": "Iris fibers",
         "type": "slider",
         "value": 2,
@@ -203,7 +203,7 @@
       },
       "symbol": {
         "index": 6,
-        "order": 106,
+        "order": 107,
         "text": "Tomoe size",
         "type": "slider",
         "value": 1,
@@ -215,7 +215,7 @@
       },
       "rings": {
         "index": 7,
-        "order": 107,
+        "order": 108,
         "text": "Ring definition",
         "type": "slider",
         "value": 1.1,
@@ -227,7 +227,7 @@
       },
       "spin": {
         "index": 8,
-        "order": 108,
+        "order": 109,
         "text": "Iris rotation speed",
         "type": "slider",
         "value": 2,
@@ -239,7 +239,7 @@
       },
       "click": {
         "index": 9,
-        "order": 109,
+        "order": 110,
         "text": "Click · Iris animation strength",
         "type": "slider",
         "value": 1.5,
@@ -251,7 +251,7 @@
       },
       "size": {
         "index": 10,
-        "order": 110,
+        "order": 111,
         "text": "Eye scale",
         "type": "slider",
         "value": 1,
@@ -263,7 +263,7 @@
       },
       "gaze": {
         "index": 11,
-        "order": 111,
+        "order": 112,
         "text": "Gaze sensitivity",
         "type": "slider",
         "value": 1,
@@ -275,21 +275,21 @@
       },
       "ambient": {
         "index": 12,
-        "order": 112,
+        "order": 113,
         "text": "Idle saccades",
         "type": "bool",
         "value": true
       },
       "autoblink": {
         "index": 13,
-        "order": 113,
+        "order": 114,
         "text": "Automatic blinking",
         "type": "bool",
         "value": true
       },
       "blinkrate": {
         "index": 14,
-        "order": 114,
+        "order": 115,
         "text": "Automatic blink interval (seconds)",
         "type": "slider",
         "value": 8,
@@ -301,7 +301,7 @@
       },
       "detail": {
         "index": 15,
-        "order": 115,
+        "order": 116,
         "text": "ASCII resolution",
         "type": "slider",
         "value": 850,
@@ -313,7 +313,7 @@
       },
       "contrast": {
         "index": 16,
-        "order": 116,
+        "order": 117,
         "text": "Ink contrast",
         "type": "slider",
         "value": 0.88,
@@ -325,7 +325,7 @@
       },
       "softink": {
         "index": 17,
-        "order": 117,
+        "order": 118,
         "text": "Soft motion / no flicker",
         "type": "bool",
         "value": false
@@ -334,11 +334,11 @@
         "text": "ui_browse_properties_scheme_color",
         "type": "color",
         "value": "1 1 1",
-        "order": 0
+        "order": 100
       },
       "glow": {
         "index": 18,
-        "order": 118,
+        "order": 119,
         "text": "Eye glow",
         "type": "slider",
         "value": 1.45,
@@ -350,7 +350,7 @@
       },
       "breath": {
         "index": 19,
-        "order": 119,
+        "order": 120,
         "text": "Glow pulse speed",
         "type": "slider",
         "value": 2,
@@ -362,7 +362,7 @@
       },
       "glowstyle": {
         "index": 20,
-        "order": 120,
+        "order": 121,
         "text": "Eye bloom style",
         "type": "combo",
         "value": "3",
@@ -407,7 +407,7 @@
       },
       "sclera": {
         "index": 21,
-        "order": 121,
+        "order": 124,
         "text": "Sclera appearance",
         "type": "combo",
         "value": "2",
@@ -452,7 +452,7 @@
       },
       "idledelay": {
         "index": 22,
-        "order": 122,
+        "order": 127,
         "text": "Idle delay (seconds)",
         "type": "slider",
         "value": 6,
@@ -464,7 +464,7 @@
       },
       "idlerange": {
         "index": 23,
-        "order": 123,
+        "order": 128,
         "text": "Idle saccade range",
         "type": "slider",
         "value": 0.65,
@@ -476,7 +476,7 @@
       },
       "idlefrequency": {
         "index": 24,
-        "order": 124,
+        "order": 129,
         "text": "Idle saccade frequency",
         "type": "slider",
         "value": 1,
@@ -488,7 +488,7 @@
       },
       "spasmgap": {
         "index": 25,
-        "order": 125,
+        "order": 130,
         "text": "Spasm · Mean interval (seconds)",
         "type": "slider",
         "value": 6,
@@ -500,7 +500,7 @@
       },
       "spasmvariation": {
         "index": 26,
-        "order": 126,
+        "order": 131,
         "text": "Spasm · Random interval variation",
         "type": "slider",
         "value": 0.65,
@@ -512,7 +512,7 @@
       },
       "musicglow": {
         "index": 27,
-        "order": 127,
+        "order": 132,
         "text": "Music glow response",
         "type": "slider",
         "value": 0.7,
@@ -524,7 +524,7 @@
       },
       "blinkswitch": {
         "index": 28,
-        "order": 128,
+        "order": 133,
         "text": "Blink · Cycle eye forms",
         "type": "combo",
         "value": "next",
@@ -549,7 +549,7 @@
       },
       "switchduration": {
         "index": 29,
-        "order": 129,
+        "order": 134,
         "text": "Blink · Transition duration (seconds)",
         "type": "slider",
         "value": 1.15,
@@ -561,7 +561,7 @@
       },
       "lidopen": {
         "index": 30,
-        "order": 130,
+        "order": 135,
         "text": "Eyelid opening",
         "type": "slider",
         "value": 0.53,
@@ -573,7 +573,7 @@
       },
       "pupilwobble": {
         "index": 31,
-        "order": 131,
+        "order": 136,
         "text": "Pupil settling",
         "type": "slider",
         "value": 0.65,
@@ -585,7 +585,7 @@
       },
       "idlevertical": {
         "index": 32,
-        "order": 132,
+        "order": 137,
         "text": "Idle vertical movement",
         "type": "slider",
         "value": 0.08,
@@ -597,36 +597,36 @@
       },
       "glare": {
         "index": 33,
-        "order": 133,
+        "order": 138,
         "text": "White glare · Corneal reflections",
         "type": "bool",
         "value": false
       },
       "custombloom": {
         "index": 34,
-        "order": 134,
+        "order": 122,
         "text": "Use custom bloom color",
         "type": "bool",
         "value": false
       },
       "bloomcolor": {
         "index": 35,
-        "order": 135,
+        "order": 123,
         "text": "Bloom color",
         "type": "color",
         "value": "1 0.12 0.24"
       },
       "customsclera": {
         "index": 36,
-        "order": 136,
-        "text": "Use custom sclera color",
+        "order": 125,
+        "text": "Override sclera color",
         "type": "bool",
         "value": false
       },
       "scleracolor": {
         "index": 37,
-        "order": 137,
-        "text": "Sclera color",
+        "order": 126,
+        "text": "Sclera color · All appearances",
         "type": "color",
         "value": "0.5 0.2 0.8"
       }

@@ -625,8 +625,10 @@ void main() {
     glyphCol=mix(glyphCol,vec3(0.91,0.93,1.0),wetReflection);
   }
   if(ocularSurface > 0.5 && u_custom_sclera > 0.5) {
-    // Preserve the sclera shading and animated patterns under the selected tint.
-    glyphCol=mix(vec3(k)*0.20,u_sclera_color*k*1.35,0.88);
+    // Apply the chosen hue after the preset animation. Only its luminance
+    // drives the tint, so the preset cannot leak its original hue through.
+    float surfaceLight=clamp(k*1.35,0.0,1.0);
+    glyphCol=u_sclera_color*surfaceLight;
     glyphCol=mix(glyphCol,vec3(0.90,0.93,0.98),wetReflection);
   }
   glyphCol=pow(glyphCol,vec3(1.0/max(0.55,u_contrast)));

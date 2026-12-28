@@ -64,7 +64,7 @@ The original choices remain available as Off, Soft cornea, Electric glow and Dee
 
 ### Sclera appearances
 
-Choose a sclera appearance and enable **Use custom sclera color** to select a separate color. The tint preserves the selected pattern and shading.
+Choose a sclera appearance and enable **Override sclera color** and choose **Sclera color · All appearances**. The selected color replaces the preset hue while retaining its animation and shading.
 
 ![Sclera comparison](assets/effects/Sclera%20comparison.png)
 
@@ -159,8 +159,8 @@ The unified wallpaper starts with Sharingan and cycles through all 31 forms on a
 | Sclera appearance | Black · All eyes | Edo dark, Ash grey, Black, Natural, Ember veins, Lunar porcelain, Abyss currents, Violet capillaries, Astral flecks |
 | Use custom bloom color | Off | On / Off |
 | Bloom color | 1 0.12 0.24 | RGB |
-| Use custom sclera color | Off | On / Off |
-| Sclera color | 0.5 0.2 0.8 | RGB |
+| Override sclera color | Off | On / Off |
+| Sclera color · All appearances | 0.5 0.2 0.8 | RGB |
 | Idle delay (seconds) | 6 | 2–10 |
 | Idle saccade range | 0.65 | 0–1.3 |
 | Idle saccade frequency | 1 | 0–2 |
